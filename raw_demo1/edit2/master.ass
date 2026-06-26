@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Microsoft JhengHei,56,&H00FFFAF2,&H00FFFAF2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,4,1,2,90,90,290,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:02.58,0:00:04.55,Default,,0,0,0,,{\fad(140,90)}今日想同大家分享一下
+Dialogue: 0,0:00:04.62,0:00:07.50,Default,,0,0,0,,{\fad(140,90)}就係關於{\c&H00FFE03D&}數字人{\c&H00FFFAF2&}點樣整
+Dialogue: 0,0:00:08.14,0:00:09.42,Default,,0,0,0,,{\fad(140,90)}如果有機會有一日
+Dialogue: 0,0:00:09.48,0:00:10.92,Default,,0,0,0,,{\fad(140,90)}你可以喺 {\c&H00FFE03D&}WhatsApp{\c&H00FFFAF2&} 嗰度
+Dialogue: 0,0:00:11.68,0:00:13.72,Default,,0,0,0,,{\fad(140,90)}就將你今日所講嘅
+Dialogue: 0,0:00:13.78,0:00:15.02,Default,,0,0,0,,{\fad(140,90)}內容同對白
+Dialogue: 0,0:00:15.06,0:00:17.04,Default,,0,0,0,,{\fad(140,90)}發畀一個 {\c&H00FFE03D&}AI Agent{\c&H00FFFAF2&}
+Dialogue: 0,0:00:17.10,0:00:18.54,Default,,0,0,0,,{\fad(140,90)}轉個頭，佢會幫你
+Dialogue: 0,0:00:18.58,0:00:19.92,Default,,0,0,0,,{\fad(140,90)}整好你嘅數字人
+Dialogue: 0,0:00:20.10,0:00:21.74,Default,,0,0,0,,{\fad(140,90)}而且幫你整好
+Dialogue: 0,0:00:21.80,0:00:23.30,Default,,0,0,0,,{\fad(140,90)}成條視頻嘅{\c&H007EFFE4&}剪接{\c&H00FFFAF2&}
+Dialogue: 0,0:00:24.08,0:00:26.04,Default,,0,0,0,,{\fad(140,90)}你即刻收返嚟嘅內容
+Dialogue: 0,0:00:26.10,0:00:27.74,Default,,0,0,0,,{\fad(140,90)}已經可以直接上傳到
+Dialogue: 0,0:00:27.80,0:00:29.96,Default,,0,0,0,,{\fad(140,90)}你嘅{\c&H00FFE03D&}社交媒體{\c&H00FFFAF2&}平台當中

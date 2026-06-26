@@ -1,0 +1,779 @@
+[
+  {
+    "text": " sun",
+    "startMs": 4398.999999999999,
+    "endMs": 4579.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " spills",
+    "startMs": 4678.999999999999,
+    "endMs": 5109.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " through",
+    "startMs": 5159.0,
+    "endMs": 5338.999999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 5398.999999999999,
+    "endMs": 5499.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " gaps",
+    "startMs": 5558.999999999999,
+    "endMs": 5898.999999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " in",
+    "startMs": 6300.0,
+    "endMs": 6419.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " my",
+    "startMs": 6478.999999999999,
+    "endMs": 6659.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " classroom,",
+    "startMs": 6738.999999999999,
+    "endMs": 7280.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " dappling",
+    "startMs": 8160.0,
+    "endMs": 8660.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 8820.0,
+    "endMs": 8939.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " students',",
+    "startMs": 9280.000000000002,
+    "endMs": 9838.999999999998,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " face",
+    "startMs": 9889.0,
+    "endMs": 10349.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " with",
+    "startMs": 10668.999999999998,
+    "endMs": 10789.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " coins",
+    "startMs": 10929.0,
+    "endMs": 11248.999999999998,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " of",
+    "startMs": 11349.0,
+    "endMs": 11449.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " gold",
+    "startMs": 11588.999999999998,
+    "endMs": 11828.999999999998,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 11908.999999999998,
+    "endMs": 12049.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " amber.",
+    "startMs": 12129.0,
+    "endMs": 12609.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " A",
+    "startMs": 12709.0,
+    "endMs": 12769.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " dozen",
+    "startMs": 12849.0,
+    "endMs": 13129.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " children",
+    "startMs": 13269.000000000002,
+    "endMs": 13749.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " have",
+    "startMs": 13829.0,
+    "endMs": 13990.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " claimed",
+    "startMs": 14150.000000000002,
+    "endMs": 14589.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " this",
+    "startMs": 14650.000000000002,
+    "endMs": 14830.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " pocket",
+    "startMs": 14969.000000000002,
+    "endMs": 15289.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " of",
+    "startMs": 15369.0,
+    "endMs": 15459.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 15509.0,
+    "endMs": 15570.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " park",
+    "startMs": 15689.0,
+    "endMs": 16009.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " as",
+    "startMs": 16109.000000000002,
+    "endMs": 16260.000000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " their",
+    "startMs": 16310.000000000002,
+    "endMs": 16469.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " own",
+    "startMs": 16569.0,
+    "endMs": 16769.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " kingdom,",
+    "startMs": 16889.0,
+    "endMs": 17288.999999999996,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " their",
+    "startMs": 17750.0,
+    "endMs": 17910.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " laughter",
+    "startMs": 17990.0,
+    "endMs": 18389.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " stitching",
+    "startMs": 18508.999999999996,
+    "endMs": 18979.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 19029.0,
+    "endMs": 19128.999999999996,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " air",
+    "startMs": 19209.0,
+    "endMs": 19389.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " into",
+    "startMs": 19448.999999999996,
+    "endMs": 19869.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " tapestry",
+    "startMs": 19930.0,
+    "endMs": 20529.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " of",
+    "startMs": 20829.0,
+    "endMs": 20909.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " pure,",
+    "startMs": 21069.0,
+    "endMs": 21499.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " unscripted",
+    "startMs": 21549.0,
+    "endMs": 22149.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " joy.",
+    "startMs": 22229.0,
+    "endMs": 22569.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " anyway,",
+    "startMs": 22669.0,
+    "endMs": 22948.999999999996,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " that's,",
+    "startMs": 23009.0,
+    "endMs": 23429.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " how",
+    "startMs": 23530.000000000004,
+    "endMs": 23889.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 23989.0,
+    "endMs": 24010.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " would",
+    "startMs": 24109.0,
+    "endMs": 24269.000000000004,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " read",
+    "startMs": 24409.000000000004,
+    "endMs": 24669.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 24749.0,
+    "endMs": 24809.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " script",
+    "startMs": 24890.000000000004,
+    "endMs": 25289.000000000004,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " usually,",
+    "startMs": 25449.0,
+    "endMs": 25870.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 26050.0,
+    "endMs": 26169.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " usually",
+    "startMs": 26289.000000000004,
+    "endMs": 26640.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " that's",
+    "startMs": 26690.0,
+    "endMs": 26929.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " how,",
+    "startMs": 27010.0,
+    "endMs": 27609.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " we",
+    "startMs": 27709.0,
+    "endMs": 27849.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " try",
+    "startMs": 27910.0,
+    "endMs": 28109.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 28169.0,
+    "endMs": 28288.999999999996,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " make",
+    "startMs": 28369.000000000004,
+    "endMs": 28879.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " these",
+    "startMs": 28929.0,
+    "endMs": 29109.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " type",
+    "startMs": 29189.000000000004,
+    "endMs": 29399.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " of",
+    "startMs": 29449.0,
+    "endMs": 29648.999999999996,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " AI",
+    "startMs": 29769.000000000004,
+    "endMs": 29949.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " avatars",
+    "startMs": 30050.0,
+    "endMs": 30669.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 30730.0,
+    "endMs": 30849.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " work.",
+    "startMs": 30929.0,
+    "endMs": 31229.000000000004,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " You'll",
+    "startMs": 31529.0,
+    "endMs": 31669.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " see",
+    "startMs": 31750.000000000004,
+    "endMs": 31899.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " that",
+    "startMs": 31949.0,
+    "endMs": 32149.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " how",
+    "startMs": 32250.0,
+    "endMs": 32590.000000000004,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " well",
+    "startMs": 33269.00000000001,
+    "endMs": 33829.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 33910.0,
+    "endMs": 34129.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " mouth",
+    "startMs": 34608.99999999999,
+    "endMs": 34929.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " movements",
+    "startMs": 34989.00000000001,
+    "endMs": 35449.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " would",
+    "startMs": 35509.0,
+    "endMs": 35689.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " match",
+    "startMs": 35750.0,
+    "endMs": 36050.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " my",
+    "startMs": 36349.00000000001,
+    "endMs": 36550.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " avatar,",
+    "startMs": 36669.0,
+    "endMs": 37789.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 37849.00000000001,
+    "endMs": 38129.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " then",
+    "startMs": 38309.0,
+    "endMs": 38509.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " we'll",
+    "startMs": 38608.99999999999,
+    "endMs": 38759.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " probably",
+    "startMs": 38809.0,
+    "endMs": 39169.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " use",
+    "startMs": 39309.0,
+    "endMs": 39509.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " this",
+    "startMs": 39589.0,
+    "endMs": 39730.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " video",
+    "startMs": 39789.0,
+    "endMs": 40309.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " for,",
+    "startMs": 40369.0,
+    "endMs": 40829.00000000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " video",
+    "startMs": 40928.99999999999,
+    "endMs": 41229.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " editing",
+    "startMs": 41309.99999999999,
+    "endMs": 41708.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 41769.0,
+    "endMs": 41868.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " show",
+    "startMs": 41928.99999999999,
+    "endMs": 42089.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " people",
+    "startMs": 42148.99999999999,
+    "endMs": 42470.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " how",
+    "startMs": 42548.99999999999,
+    "endMs": 43388.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 43449.99999999999,
+    "endMs": 43508.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " latest",
+    "startMs": 43629.99999999999,
+    "endMs": 43909.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " AI",
+    "startMs": 44068.99999999999,
+    "endMs": 44309.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " tools",
+    "startMs": 44368.99999999999,
+    "endMs": 44708.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " collaborated",
+    "startMs": 44769.0,
+    "endMs": 45420.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " with",
+    "startMs": 45470.0,
+    "endMs": 45688.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " other",
+    "startMs": 45748.99999999999,
+    "endMs": 46068.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " skills",
+    "startMs": 46129.99999999999,
+    "endMs": 46769.0,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " and,",
+    "startMs": 46868.99999999999,
+    "endMs": 47309.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " some",
+    "startMs": 47408.99999999999,
+    "endMs": 47548.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " other",
+    "startMs": 47668.99999999999,
+    "endMs": 48228.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " AI",
+    "startMs": 48568.999999999985,
+    "endMs": 48609.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " editing",
+    "startMs": 48688.999999999985,
+    "endMs": 49088.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " tools",
+    "startMs": 49148.999999999985,
+    "endMs": 49368.999999999985,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " could",
+    "startMs": 49449.999999999985,
+    "endMs": 49609.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " create,",
+    "startMs": 49668.99999999999,
+    "endMs": 50068.999999999985,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " advanced",
+    "startMs": 50128.99999999999,
+    "endMs": 50768.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " AI",
+    "startMs": 50908.99999999999,
+    "endMs": 51108.99999999999,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

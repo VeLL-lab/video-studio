@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "sources": {
+    "src": "C:/Users/Marvelle/video-studio/raw_demo1/dajaai2.mp4"
+  },
+  "grade": "neutral_punch",
+  "ranges": [
+    {"source": "src", "start": 1.00,  "end": 3.58,  "beat": "intro",  "quote": "大家好，我係 Dickson，我係一個 AI 導師啦。"},
+    {"source": "src", "start": 6.02,  "end": 33.68, "beat": "body",   "quote": "今日想同大家分享…數字人點樣整…WhatsApp…AI Agent…成條視頻嘅剪接…社交媒體平台當中。"},
+    {"source": "src", "start": 35.00, "end": 38.20, "beat": "close",  "quote": "你覺得呢個工具會唔會幫到你呢？"}
+  ],
+  "overlays": [
+    {"file": "animations/slot_1/render.mov",  "start_in_output": 0.4,   "duration": 2.8},
+    {"file": "animations/flash_1/render.mov", "start_in_output": 2.49,  "duration": 0.18},
+    {"file": "animations/slot_2/render.mov",  "start_in_output": 6.0,   "duration": 3.2},
+    {"file": "animations/slot_3/render.mov",  "start_in_output": 9.7,   "duration": 3.3},
+    {"file": "animations/slot_4/render.mov",  "start_in_output": 15.7,  "duration": 2.7},
+    {"file": "animations/slot_5/render.mov",  "start_in_output": 21.0,  "duration": 3.2},
+    {"file": "animations/slot_6/render.mov",  "start_in_output": 27.9,  "duration": 2.4},
+    {"file": "animations/flash_2/render.mov", "start_in_output": 30.15, "duration": 0.18},
+    {"file": "animations/slot_7/render.mov",  "start_in_output": 30.4,  "duration": 3.04}
+  ],
+  "total_duration_s": 33.44
+}
