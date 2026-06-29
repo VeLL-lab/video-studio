@@ -1,0 +1,807 @@
+[
+  {
+    "text": " Hi",
+    "startMs": 199,
+    "endMs": 379,
+    "timestampMs": 289,
+    "confidence": null
+  },
+  {
+    "text": " there.",
+    "startMs": 479,
+    "endMs": 719,
+    "timestampMs": 599,
+    "confidence": null
+  },
+  {
+    "text": " It's",
+    "startMs": 1240,
+    "endMs": 1399,
+    "timestampMs": 1320,
+    "confidence": null
+  },
+  {
+    "text": " David",
+    "startMs": 1439,
+    "endMs": 1819,
+    "timestampMs": 1629,
+    "confidence": null
+  },
+  {
+    "text": " from",
+    "startMs": 1919,
+    "endMs": 2019,
+    "timestampMs": 1969,
+    "confidence": null
+  },
+  {
+    "text": " Pacific",
+    "startMs": 2099,
+    "endMs": 2500,
+    "timestampMs": 2300,
+    "confidence": null
+  },
+  {
+    "text": " Life",
+    "startMs": 2559,
+    "endMs": 2939,
+    "timestampMs": 2749,
+    "confidence": null
+  },
+  {
+    "text": " .",
+    "startMs": 3379,
+    "endMs": 3379,
+    "timestampMs": 3379,
+    "confidence": null
+  },
+  {
+    "text": " Quick",
+    "startMs": 3419,
+    "endMs": 3579,
+    "timestampMs": 3499,
+    "confidence": null
+  },
+  {
+    "text": " reminder:",
+    "startMs": 3659,
+    "endMs": 4219,
+    "timestampMs": 3939,
+    "confidence": null
+  },
+  {
+    "text": " Your",
+    "startMs": 4659,
+    "endMs": 4779,
+    "timestampMs": 4719,
+    "confidence": null
+  },
+  {
+    "text": " policy",
+    "startMs": 4859,
+    "endMs": 5460,
+    "timestampMs": 5160,
+    "confidence": null
+  },
+  {
+    "text": " is",
+    "startMs": 5599,
+    "endMs": 5739,
+    "timestampMs": 5669,
+    "confidence": null
+  },
+  {
+    "text": " coming",
+    "startMs": 5839,
+    "endMs": 6079,
+    "timestampMs": 5959,
+    "confidence": null
+  },
+  {
+    "text": " up",
+    "startMs": 6139,
+    "endMs": 6239,
+    "timestampMs": 6189,
+    "confidence": null
+  },
+  {
+    "text": " for",
+    "startMs": 6339,
+    "endMs": 6420,
+    "timestampMs": 6380,
+    "confidence": null
+  },
+  {
+    "text": " renewal",
+    "startMs": 6480,
+    "endMs": 7019,
+    "timestampMs": 6750,
+    "confidence": null
+  },
+  {
+    "text": " in",
+    "startMs": 7339,
+    "endMs": 7479,
+    "timestampMs": 7409,
+    "confidence": null
+  },
+  {
+    "text": " 30",
+    "startMs": 7779,
+    "endMs": 7879,
+    "timestampMs": 7829,
+    "confidence": null
+  },
+  {
+    "text": " days",
+    "startMs": 7980,
+    "endMs": 8359,
+    "timestampMs": 8170,
+    "confidence": null
+  },
+  {
+    "text": " on",
+    "startMs": 9159,
+    "endMs": 9239,
+    "timestampMs": 9199,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 9300,
+    "endMs": 9380,
+    "timestampMs": 9340,
+    "confidence": null
+  },
+  {
+    "text": " 28th",
+    "startMs": 9619,
+    "endMs": 10139,
+    "timestampMs": 9879,
+    "confidence": null
+  },
+  {
+    "text": " of",
+    "startMs": 10219,
+    "endMs": 10340,
+    "timestampMs": 10280,
+    "confidence": null
+  },
+  {
+    "text": " July.",
+    "startMs": 10439,
+    "endMs": 10840,
+    "timestampMs": 10640,
+    "confidence": null
+  },
+  {
+    "text": " Your",
+    "startMs": 11319,
+    "endMs": 11460,
+    "timestampMs": 11390,
+    "confidence": null
+  },
+  {
+    "text": " current",
+    "startMs": 11559,
+    "endMs": 11759,
+    "timestampMs": 11659,
+    "confidence": null
+  },
+  {
+    "text": " plan",
+    "startMs": 11899,
+    "endMs": 12139,
+    "timestampMs": 12019,
+    "confidence": null
+  },
+  {
+    "text": " covers",
+    "startMs": 12300,
+    "endMs": 12639,
+    "timestampMs": 12470,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 12719,
+    "endMs": 12899,
+    "timestampMs": 12809,
+    "confidence": null
+  },
+  {
+    "text": " for",
+    "startMs": 12939,
+    "endMs": 13099,
+    "timestampMs": 13019,
+    "confidence": null
+  },
+  {
+    "text": " one",
+    "startMs": 13259,
+    "endMs": 13340,
+    "timestampMs": 13300,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 13399,
+    "endMs": 13460,
+    "timestampMs": 13430,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 13519,
+    "endMs": 13559,
+    "timestampMs": 13539,
+    "confidence": null
+  },
+  {
+    "text": " half",
+    "startMs": 13619,
+    "endMs": 13819,
+    "timestampMs": 13719,
+    "confidence": null
+  },
+  {
+    "text": " million",
+    "startMs": 13960,
+    "endMs": 14380,
+    "timestampMs": 14170,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 15000,
+    "endMs": 15159,
+    "timestampMs": 15080,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 15239,
+    "endMs": 15319,
+    "timestampMs": 15279,
+    "confidence": null
+  },
+  {
+    "text": " annual",
+    "startMs": 15479,
+    "endMs": 15739,
+    "timestampMs": 15609,
+    "confidence": null
+  },
+  {
+    "text": " premium",
+    "startMs": 15859,
+    "endMs": 16219,
+    "timestampMs": 16039,
+    "confidence": null
+  },
+  {
+    "text": " is",
+    "startMs": 16359,
+    "endMs": 16600,
+    "timestampMs": 16480,
+    "confidence": null
+  },
+  {
+    "text": " $8,400.",
+    "startMs": 16619,
+    "endMs": 18319,
+    "timestampMs": 17469,
+    "confidence": null
+  },
+  {
+    "text": " I've",
+    "startMs": 18739,
+    "endMs": 18859,
+    "timestampMs": 18799,
+    "confidence": null
+  },
+  {
+    "text": " put",
+    "startMs": 18899,
+    "endMs": 19019,
+    "timestampMs": 18959,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 19059,
+    "endMs": 19139,
+    "timestampMs": 19099,
+    "confidence": null
+  },
+  {
+    "text": " full",
+    "startMs": 19199,
+    "endMs": 19379,
+    "timestampMs": 19289,
+    "confidence": null
+  },
+  {
+    "text": " breakdown",
+    "startMs": 19439,
+    "endMs": 19760,
+    "timestampMs": 19600,
+    "confidence": null
+  },
+  {
+    "text": " in",
+    "startMs": 19799,
+    "endMs": 19859,
+    "timestampMs": 19829,
+    "confidence": null
+  },
+  {
+    "text": " this",
+    "startMs": 19920,
+    "endMs": 20059,
+    "timestampMs": 19990,
+    "confidence": null
+  },
+  {
+    "text": " video",
+    "startMs": 20139,
+    "endMs": 20439,
+    "timestampMs": 20289,
+    "confidence": null
+  },
+  {
+    "text": " so",
+    "startMs": 20579,
+    "endMs": 20659,
+    "timestampMs": 20619,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 20719,
+    "endMs": 20840,
+    "timestampMs": 20780,
+    "confidence": null
+  },
+  {
+    "text": " have",
+    "startMs": 20920,
+    "endMs": 21079,
+    "timestampMs": 21000,
+    "confidence": null
+  },
+  {
+    "text": " everything",
+    "startMs": 21139,
+    "endMs": 21699,
+    "timestampMs": 21419,
+    "confidence": null
+  },
+  {
+    "text": " in",
+    "startMs": 22260,
+    "endMs": 22359,
+    "timestampMs": 22310,
+    "confidence": null
+  },
+  {
+    "text": " one",
+    "startMs": 22439,
+    "endMs": 22579,
+    "timestampMs": 22509,
+    "confidence": null
+  },
+  {
+    "text": " place.",
+    "startMs": 22639,
+    "endMs": 23039,
+    "timestampMs": 22839,
+    "confidence": null
+  },
+  {
+    "text": " Renewing",
+    "startMs": 23699,
+    "endMs": 24039,
+    "timestampMs": 23869,
+    "confidence": null
+  },
+  {
+    "text": " on",
+    "startMs": 24100,
+    "endMs": 24239,
+    "timestampMs": 24170,
+    "confidence": null
+  },
+  {
+    "text": " time",
+    "startMs": 24319,
+    "endMs": 24599,
+    "timestampMs": 24459,
+    "confidence": null
+  },
+  {
+    "text": " really",
+    "startMs": 24739,
+    "endMs": 25059,
+    "timestampMs": 24899,
+    "confidence": null
+  },
+  {
+    "text": " matters.",
+    "startMs": 25119,
+    "endMs": 25599,
+    "timestampMs": 25359,
+    "confidence": null
+  },
+  {
+    "text": " If",
+    "startMs": 25840,
+    "endMs": 25899,
+    "timestampMs": 25870,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 25920,
+    "endMs": 26039,
+    "timestampMs": 25980,
+    "confidence": null
+  },
+  {
+    "text": " policy",
+    "startMs": 26139,
+    "endMs": 26719,
+    "timestampMs": 26429,
+    "confidence": null
+  },
+  {
+    "text": " lapses,",
+    "startMs": 27039,
+    "endMs": 27759,
+    "timestampMs": 27399,
+    "confidence": null
+  },
+  {
+    "text": " you'd",
+    "startMs": 27819,
+    "endMs": 27979,
+    "timestampMs": 27899,
+    "confidence": null
+  },
+  {
+    "text": " have",
+    "startMs": 28039,
+    "endMs": 28199,
+    "timestampMs": 28119,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 28239,
+    "endMs": 28340,
+    "timestampMs": 28290,
+    "confidence": null
+  },
+  {
+    "text": " go",
+    "startMs": 28399,
+    "endMs": 28599,
+    "timestampMs": 28499,
+    "confidence": null
+  },
+  {
+    "text": " through",
+    "startMs": 28639,
+    "endMs": 28920,
+    "timestampMs": 28780,
+    "confidence": null
+  },
+  {
+    "text": " underwriting",
+    "startMs": 29000,
+    "endMs": 29699,
+    "timestampMs": 29350,
+    "confidence": null
+  },
+  {
+    "text": " again",
+    "startMs": 29840,
+    "endMs": 30179,
+    "timestampMs": 30010,
+    "confidence": null
+  },
+  {
+    "text": " which",
+    "startMs": 30579,
+    "endMs": 30719,
+    "timestampMs": 30649,
+    "confidence": null
+  },
+  {
+    "text": " could",
+    "startMs": 30819,
+    "endMs": 30999,
+    "timestampMs": 30909,
+    "confidence": null
+  },
+  {
+    "text": " affect",
+    "startMs": 31079,
+    "endMs": 31439,
+    "timestampMs": 31259,
+    "confidence": null
+  },
+  {
+    "text": " both",
+    "startMs": 31500,
+    "endMs": 31699,
+    "timestampMs": 31600,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 31760,
+    "endMs": 31899,
+    "timestampMs": 31830,
+    "confidence": null
+  },
+  {
+    "text": " coverage",
+    "startMs": 31959,
+    "endMs": 32459,
+    "timestampMs": 32209,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 32540,
+    "endMs": 32659,
+    "timestampMs": 32600,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 32759,
+    "endMs": 32860,
+    "timestampMs": 32810,
+    "confidence": null
+  },
+  {
+    "text": " rate.",
+    "startMs": 33000,
+    "endMs": 33299,
+    "timestampMs": 33150,
+    "confidence": null
+  },
+  {
+    "text": " If",
+    "startMs": 33840,
+    "endMs": 33919,
+    "timestampMs": 33880,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 33959,
+    "endMs": 34020,
+    "timestampMs": 33990,
+    "confidence": null
+  },
+  {
+    "text": " have",
+    "startMs": 34040,
+    "endMs": 34139,
+    "timestampMs": 34090,
+    "confidence": null
+  },
+  {
+    "text": " any",
+    "startMs": 34200,
+    "endMs": 34319,
+    "timestampMs": 34260,
+    "confidence": null
+  },
+  {
+    "text": " questions,",
+    "startMs": 34399,
+    "endMs": 34959,
+    "timestampMs": 34679,
+    "confidence": null
+  },
+  {
+    "text": " just",
+    "startMs": 35139,
+    "endMs": 35479,
+    "timestampMs": 35309,
+    "confidence": null
+  },
+  {
+    "text": " WhatsApp",
+    "startMs": 35719,
+    "endMs": 36099,
+    "timestampMs": 35909,
+    "confidence": null
+  },
+  {
+    "text": " me",
+    "startMs": 36139,
+    "endMs": 36239,
+    "timestampMs": 36189,
+    "confidence": null
+  },
+  {
+    "text": " directly",
+    "startMs": 36299,
+    "endMs": 36859,
+    "timestampMs": 36579,
+    "confidence": null
+  },
+  {
+    "text": " or",
+    "startMs": 37079,
+    "endMs": 37200,
+    "timestampMs": 37140,
+    "confidence": null
+  },
+  {
+    "text": " scan",
+    "startMs": 37319,
+    "endMs": 37520,
+    "timestampMs": 37420,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 37559,
+    "endMs": 37639,
+    "timestampMs": 37599,
+    "confidence": null
+  },
+  {
+    "text": " QR",
+    "startMs": 37860,
+    "endMs": 38040,
+    "timestampMs": 37950,
+    "confidence": null
+  },
+  {
+    "text": " code",
+    "startMs": 38159,
+    "endMs": 38299,
+    "timestampMs": 38229,
+    "confidence": null
+  },
+  {
+    "text": " below.",
+    "startMs": 38360,
+    "endMs": 38899,
+    "timestampMs": 38630,
+    "confidence": null
+  },
+  {
+    "text": " I'll",
+    "startMs": 39360,
+    "endMs": 39479,
+    "timestampMs": 39420,
+    "confidence": null
+  },
+  {
+    "text": " get",
+    "startMs": 39520,
+    "endMs": 39639,
+    "timestampMs": 39580,
+    "confidence": null
+  },
+  {
+    "text": " back",
+    "startMs": 39680,
+    "endMs": 39819,
+    "timestampMs": 39750,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 39860,
+    "endMs": 39919,
+    "timestampMs": 39890,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 39919,
+    "endMs": 40020,
+    "timestampMs": 39970,
+    "confidence": null
+  },
+  {
+    "text": " right",
+    "startMs": 40079,
+    "endMs": 40200,
+    "timestampMs": 40140,
+    "confidence": null
+  },
+  {
+    "text": " away.",
+    "startMs": 40319,
+    "endMs": 40739,
+    "timestampMs": 40529,
+    "confidence": null
+  },
+  {
+    "text": " Looking",
+    "startMs": 41040,
+    "endMs": 41279,
+    "timestampMs": 41160,
+    "confidence": null
+  },
+  {
+    "text": " forward",
+    "startMs": 41340,
+    "endMs": 41599,
+    "timestampMs": 41470,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 41639,
+    "endMs": 41739,
+    "timestampMs": 41689,
+    "confidence": null
+  },
+  {
+    "text": " keeping",
+    "startMs": 41840,
+    "endMs": 42200,
+    "timestampMs": 42020,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 42259,
+    "endMs": 42479,
+    "timestampMs": 42369,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 42520,
+    "endMs": 42639,
+    "timestampMs": 42580,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 42680,
+    "endMs": 42799,
+    "timestampMs": 42740,
+    "confidence": null
+  },
+  {
+    "text": " family",
+    "startMs": 42860,
+    "endMs": 43299,
+    "timestampMs": 43080,
+    "confidence": null
+  },
+  {
+    "text": " protected.",
+    "startMs": 43459,
+    "endMs": 44399,
+    "timestampMs": 43929,
+    "confidence": null
+  },
+  {
+    "text": " Take",
+    "startMs": 44459,
+    "endMs": 44559,
+    "timestampMs": 44509,
+    "confidence": null
+  },
+  {
+    "text": " care.",
+    "startMs": 44599,
+    "endMs": 44779,
+    "timestampMs": 44689,
+    "confidence": null
+  }
+]
