@@ -56,6 +56,29 @@ Don't wait for the agent to ask for a transcript — include the transcription r
 
 Every motion project you build is a reusable template for future videos. The more videos you produce, the cheaper each subsequent one gets (agent reuses prior structure, card styles, overlay patterns). Prioritise getting a clean, reusable base template over polishing one-off effects.
 
+### 5b. Captions — always use karaoke color reveal
+
+Every build must include animated captions with a **character-by-character color reveal** (karaoke sweep):
+- Spoken characters: `COLOR.terracotta` (sweeps left→right as phrase plays)
+- Upcoming characters: `#FFFFFF` (white, full opacity)
+- Progress: `interpolate(ms, [phrase.startMs, phrase.endMs], [0, chars.length])`, then `Math.floor()` to get the highlighted character count
+- Short phrases < 200ms: set `progress = 1` (fully highlighted, no sweep)
+- Reference implementation: `motion/dajaai-walking/src/DaajiWalking/Captions.tsx` (v4)
+
+**Never use `createTikTokStyleCaptions`** for Cantonese/Mandarin — it merges all tokens into one page. Use direct `captions.find((c) => ms >= c.startMs && ms < c.endMs)` lookup only.
+
+### 5a. Animation vocabulary — use the right tool for each moment
+
+**Rule: every section must use at least 1 non-trivial animation.** Fade+slide alone is not acceptable for primary headline entrances.
+
+| Type | Use when | Remotion pattern |
+|---|---|---|
+| Typing reveal | Section header Chinese text | char-by-char opacity slice, 5-frame delay per char, blink cursor |
+| Spring scale | Main headline entrance | `spring({damping:14, stiffness:220})`, scale 0.8→1 |
+| Count-up | Numbers / stats | `interpolate(age,[0,20],[0,target])` + `Math.round` |
+| Sweep line | Section divider reveals | `width: \`${pct * W}px\`` |
+| Fade+slide | Secondary / supporting elements only | `interpolate` opacity + `translateX/Y` |
+
 ### 6. When words fail, draw it
 
 If you can't describe a layout in text, sketch it (even a rough diagram), screenshot a reference, or use a vision model to generate a mockup image. Send the image directly — the agent can match a visual reference far more reliably than an ambiguous text description.
@@ -64,7 +87,21 @@ If you can't describe a layout in text, sketch it (even a rough diagram), screen
 
 When you see multiple issues, identify which layer they're on (caption, overlay, video timeline). Fix all issues on the same layer in one message to avoid back-and-forth. Don't mix caption fixes with layout changes in the same prompt turn — it increases the chance of regression.
 
-### 8. Score before you ship — the quality rubric (self-refining)
+### 8. Pre-render checklist — catch minor mistakes before any render
+
+Run this before triggering ANY render (draft or final). Failure on any item scores 0 on the "Minor mistakes" rubric criterion.
+
+```
+□ Card bottom ≤ 1800px in every scene position (BrandBar sits at y=1848 — 48px clearance required)
+□ Captions at bottom=90 throughout — no per-section bottomPos overrides anywhere
+□ Every section's content fills ≥ 80% of its available zone at the section midpoint frame
+□ No section content at y < 88 (ChapterNav zone is reserved — off-limits)
+□ No caption div overlapping section cards or tool items (verify with stills at each section midpoint)
+□ Chips/bubbles/icons are large enough to fill their zone — emoji ≥ 44px, label ≥ 20px for pipeline chips; anything smaller creates empty whitespace and reads as "empty section"
+□ CTA and outro sections: content must span at least 60% of the available zone vertically — add a terracotta pill or secondary CTA if the question text alone leaves > 400px empty below it
+```
+
+### 9. Score before you ship — the quality rubric (self-refining)
 
 Before calling a composition done (and before triggering the final 4K render), run this rubric. The loop is autonomous — no user input needed between iterations.
 
@@ -76,17 +113,22 @@ Score the current composition out of 100 on each of these:
 3. Cards / overlays — relevance to spoken content, placement, animation quality
 4. Reference match — how closely the style matches the provided reference screenshots
 5. Overall visual cohesion — does it feel like one polished piece?
+6. Minor mistakes — are any pre-render checklist items violated? (card below dashboard, caption collision, empty zones > 400px, nav obscured) Score 0 if any item fails.
 
 For each score below 70, list the specific frames or moments that dragged it down.
 ```
 
 **Self-refinement loop (no user prompting required):**
-1. Score all five criteria
+1. Score all six criteria
 2. If any score is below 70 → identify the lowest-scoring criterion → fix *that layer only* (don't touch others) → re-score
-3. Repeat until all five hit 70+ or until three consecutive iterations produce no improvement (then surface the blocker to the user instead of looping endlessly)
-4. Only once all five are 70+ → confirm with the user → trigger final export
+3. Repeat until all six hit 70+ or until three consecutive iterations produce no improvement (then surface the blocker to the user instead of looping endlessly)
+4. Only once all six are 70+ → confirm with the user → trigger final export
 
 Use the per-criterion breakdown (not the overall average) to decide what to fix — a low transitions score means one type of fix, a low reference-match score means a different one. Fix one criterion per iteration to avoid regressions.
+
+### 10. Style reference policy — don't add unrelated references
+
+Do NOT pull in new external reference videos without explicit user request. The established `xiaojin-editorial` style is our channel template — the working reference is `motion/vell-renewal-reminder/`. New unrelated references introduce inconsistency rather than improvement. Style evolution happens through prompting and CLAUDE.md updates — not reference dumps.
 
 ---
 

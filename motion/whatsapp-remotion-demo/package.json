@@ -9,6 +9,7 @@
     "@remotion/animation-utils": "^4.0.482",
     "@remotion/captions": "^4.0.482",
     "@remotion/cli": "4.0.482",
+    "@remotion/google-fonts": "^4.0.484",
     "@remotion/layout-utils": "^4.0.482",
     "@remotion/tailwind-v4": "4.0.482",
     "@remotion/transitions": "^4.0.482",
