@@ -52,6 +52,42 @@ Don't wait for the agent to ask for a transcript — include the transcription r
 
 > "First, transcribe the video and show me the content map with timestamps. Then propose the structure."
 
+### 4b. Visual opportunity analysis — MANDATORY before writing any component code
+
+**This step runs after transcription and before a single component is written.** Skipping it produces builds where spoken moments are represented as plain text chips instead of the richest possible visual.
+
+**The analysis is a table with one row per spoken moment:**
+
+| Timestamp | Spoken content | Trigger type | Richest visual | Fallback |
+|---|---|---|---|---|
+| 10.8s | "在WhatsApp輸入對白" | UI reference | WhatsApp chat bubble with typing dots → sent ✓✓ | Step chip |
+| 16.8s | "個AI Agent" | Process / agent | Circular processing ring 0→100% sweep | Step chip |
+| 19s | "製作好你的數字人" | Product output | Avatar silhouette materialisation (outline fills in) | Step chip |
+| 27.2s | "上傳到社交媒體平台" | Numbers / list | Progress bar under each platform icon, staggered | Icon row |
+
+**Trigger types that ALWAYS require a graphic treatment (never plain text pills):**
+- **Number / statistic** — any spoken figure (100%, 3 steps, 4 platforms, HK$X) → count-up, gauge, ring, or bar
+- **UI reference** — any named product/app (WhatsApp, YouTube, Notion) → floating UI mockup card
+- **Process step** — an action the AI takes → animated state change (processing ring, progress fill, materialisation)
+- **Product output / result** — what the user gets back → before/after split, animated reveal
+- **Time / duration** — any implied time saving → countdown, comparison bar
+
+**Trigger types where a chip/card is acceptable:**
+- Pure labels, titles, section headers
+- Supporting context text
+- Anything spoken too fast to anchor a graphic to
+
+**The rule:** every moment where a number, named product/app, AI action, or product result is spoken must use a graphic. Text-only pills for these moments score 0 on the Minor Mistakes rubric criterion.
+
+**Output of this step:** a short list like:
+```
+Beat X → [graphic type]: [brief description]
+Beat Y → [graphic type]: [brief description]
+...
+(everything else → standard step chip)
+```
+Present this list and wait for user approval before building any component. This is the last chance to catch "boring card" moments cheaply.
+
 ### 5. Templates compound — invest in them early
 
 Every motion project you build is a reusable template for future videos. The more videos you produce, the cheaper each subsequent one gets (agent reuses prior structure, card styles, overlay patterns). Prioritise getting a clean, reusable base template over polishing one-off effects.
@@ -113,7 +149,15 @@ Score the current composition out of 100 on each of these:
 3. Cards / overlays — relevance to spoken content, placement, animation quality
 4. Reference match — how closely the style matches the provided reference screenshots
 5. Overall visual cohesion — does it feel like one polished piece?
-6. Minor mistakes — are any pre-render checklist items violated? (card below dashboard, caption collision, empty zones > 400px, nav obscured) Score 0 if any item fails.
+6. Minor mistakes — are any pre-render checklist items violated? Score 0 if any item fails:
+   - Card bottom ≤ 1800px in every section (BrandBar at y=1848)
+   - Captions at bottom=90 throughout — no per-section overrides
+   - Content fills ≥ 80% of available zone at section midpoint
+   - No content in ChapterNav zone (y=0–88)
+   - **Speaker card shows face + chest/shoulders** — face at 20–40% from top of card, body visible below. Head-only = 0.
+   - **All data points are graphics** — count-ups, gauges, calendars. No numeric value as a plain text pill. Any text-only number = 0.
+   - **Font sizes pass** — data values ≥ 36px, body text ≥ 20px, pill text ≥ 26px. Any visually tiny text at 0.5 scale = 0.
+   - **QR code is an actual `<Img>`**, not a text placeholder
 
 For each score below 70, list the specific frames or moments that dragged it down.
 ```
@@ -182,6 +226,20 @@ beat-anchored overlays throughout. Steps, all scripted/reproducible:
    --frame=<N> --scale=0.5` at each beat is far cheaper than a video render — confirm
    layout/sync frame-by-frame, then one 0.5-scale draft for motion, then the full export.
    This is the practical form of principles #2/#3 when there's no human watching the browser.
+
+6a. **Speaker card crop QA — take this still BEFORE writing section components.** Render a still
+    at the first workflow-mode frame. In the still, the subject's face must sit at 20–40% from
+    the top of the card, with chest and shoulders visible below. If face is too low (lots of
+    background above) → decrease `WORKFLOW.objPos`. If face is cut off or body not visible →
+    increase `WORKFLOW.objPos`. Formula: `objPos ≈ face_center_y_in_source / source_height * 100`.
+    **Never assume a fixed objectPosition value works across different source videos.**
+    Workflow card height minimum: **900px** (not 720px — 720px at 2.09× scale only reveals 344px
+    of original height which crops to head-only). Document calibrated value in SpeakerCard comment.
+
+6b. **QR code = `<Img>` element, not a text placeholder.** Any section that references a QR code
+    must render an actual image: `<Img src={staticFile("qr.png")} />`. Copy `qr.png` from
+    `motion/vell-renewal-reminder/public/qr.png` or regenerate via `build_data.py`. A card
+    with text "scan QR" and no image is an incomplete build the user will flag.
 
 **9:16 layout note:** the reference reels are mostly 16:9 (speaker-left / content-right
 split). For a vertical talking head, adapt to stacked zones — nav top → speaker card

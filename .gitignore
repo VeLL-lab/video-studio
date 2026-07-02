@@ -4,7 +4,12 @@ edit/
 motion/*/renders/
 motion/*/assets/*.mp4
 motion/*/assets/*.mov
+motion/*/out/
 node_modules/
 __pycache__/
 .venv/
 *.pyc
+cookies.txt
+raw_demo1/
+style_refs/
+

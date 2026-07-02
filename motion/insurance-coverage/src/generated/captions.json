@@ -1,0 +1,1024 @@
+[
+  {
+    "text": " A",
+    "startMs": 59,
+    "endMs": 219,
+    "timestampMs": 139,
+    "confidence": null
+  },
+  {
+    "text": " few",
+    "startMs": 299,
+    "endMs": 519,
+    "timestampMs": 409,
+    "confidence": null
+  },
+  {
+    "text": " years",
+    "startMs": 600,
+    "endMs": 839,
+    "timestampMs": 720,
+    "confidence": null
+  },
+  {
+    "text": " ago,",
+    "startMs": 899,
+    "endMs": 1279,
+    "timestampMs": 1089,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 1819,
+    "endMs": 1859,
+    "timestampMs": 1839,
+    "confidence": null
+  },
+  {
+    "text": " got",
+    "startMs": 1919,
+    "endMs": 1999,
+    "timestampMs": 1959,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 2059,
+    "endMs": 2140,
+    "timestampMs": 2100,
+    "confidence": null
+  },
+  {
+    "text": " call",
+    "startMs": 2239,
+    "endMs": 2479,
+    "timestampMs": 2359,
+    "confidence": null
+  },
+  {
+    "text": " from",
+    "startMs": 2579,
+    "endMs": 2700,
+    "timestampMs": 2640,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 2739,
+    "endMs": 2819,
+    "timestampMs": 2779,
+    "confidence": null
+  },
+  {
+    "text": " client.",
+    "startMs": 2879,
+    "endMs": 3379,
+    "timestampMs": 3129,
+    "confidence": null
+  },
+  {
+    "text": " Her",
+    "startMs": 4460,
+    "endMs": 4599,
+    "timestampMs": 4530,
+    "confidence": null
+  },
+  {
+    "text": " husband",
+    "startMs": 4679,
+    "endMs": 5179,
+    "timestampMs": 4929,
+    "confidence": null
+  },
+  {
+    "text": " had",
+    "startMs": 5679,
+    "endMs": 5819,
+    "timestampMs": 5749,
+    "confidence": null
+  },
+  {
+    "text": " just",
+    "startMs": 5919,
+    "endMs": 6100,
+    "timestampMs": 6010,
+    "confidence": null
+  },
+  {
+    "text": " been",
+    "startMs": 6160,
+    "endMs": 6279,
+    "timestampMs": 6220,
+    "confidence": null
+  },
+  {
+    "text": " diagnosed",
+    "startMs": 6379,
+    "endMs": 7040,
+    "timestampMs": 6710,
+    "confidence": null
+  },
+  {
+    "text": " stage",
+    "startMs": 7459,
+    "endMs": 7859,
+    "timestampMs": 7659,
+    "confidence": null
+  },
+  {
+    "text": " three.",
+    "startMs": 7979,
+    "endMs": 8219,
+    "timestampMs": 8099,
+    "confidence": null
+  },
+  {
+    "text": " The",
+    "startMs": 9660,
+    "endMs": 9739,
+    "timestampMs": 9700,
+    "confidence": null
+  },
+  {
+    "text": " first",
+    "startMs": 9819,
+    "endMs": 10019,
+    "timestampMs": 9919,
+    "confidence": null
+  },
+  {
+    "text": " thing",
+    "startMs": 10099,
+    "endMs": 10219,
+    "timestampMs": 10159,
+    "confidence": null
+  },
+  {
+    "text": " she",
+    "startMs": 10299,
+    "endMs": 10479,
+    "timestampMs": 10389,
+    "confidence": null
+  },
+  {
+    "text": " asked",
+    "startMs": 10580,
+    "endMs": 10839,
+    "timestampMs": 10710,
+    "confidence": null
+  },
+  {
+    "text": " me",
+    "startMs": 10939,
+    "endMs": 11059,
+    "timestampMs": 10999,
+    "confidence": null
+  },
+  {
+    "text": " wasn't",
+    "startMs": 11899,
+    "endMs": 12120,
+    "timestampMs": 12010,
+    "confidence": null
+  },
+  {
+    "text": " about",
+    "startMs": 12259,
+    "endMs": 12560,
+    "timestampMs": 12410,
+    "confidence": null
+  },
+  {
+    "text": " treatment.",
+    "startMs": 12679,
+    "endMs": 13300,
+    "timestampMs": 12990,
+    "confidence": null
+  },
+  {
+    "text": " It",
+    "startMs": 14279,
+    "endMs": 14399,
+    "timestampMs": 14339,
+    "confidence": null
+  },
+  {
+    "text": " was,",
+    "startMs": 14460,
+    "endMs": 14720,
+    "timestampMs": 14590,
+    "confidence": null
+  },
+  {
+    "text": " \"Are",
+    "startMs": 15439,
+    "endMs": 15700,
+    "timestampMs": 15570,
+    "confidence": null
+  },
+  {
+    "text": " we",
+    "startMs": 15800,
+    "endMs": 15979,
+    "timestampMs": 15890,
+    "confidence": null
+  },
+  {
+    "text": " going",
+    "startMs": 16159,
+    "endMs": 16579,
+    "timestampMs": 16369,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 17120,
+    "endMs": 17200,
+    "timestampMs": 17160,
+    "confidence": null
+  },
+  {
+    "text": " be",
+    "startMs": 17300,
+    "endMs": 17399,
+    "timestampMs": 17350,
+    "confidence": null
+  },
+  {
+    "text": " okay?\"",
+    "startMs": 17540,
+    "endMs": 17899,
+    "timestampMs": 17720,
+    "confidence": null
+  },
+  {
+    "text": " And",
+    "startMs": 19179,
+    "endMs": 19460,
+    "timestampMs": 19320,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 20059,
+    "endMs": 20079,
+    "timestampMs": 20069,
+    "confidence": null
+  },
+  {
+    "text": " had",
+    "startMs": 20179,
+    "endMs": 20279,
+    "timestampMs": 20229,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 20319,
+    "endMs": 20399,
+    "timestampMs": 20359,
+    "confidence": null
+  },
+  {
+    "text": " tell",
+    "startMs": 20460,
+    "endMs": 20579,
+    "timestampMs": 20520,
+    "confidence": null
+  },
+  {
+    "text": " her,",
+    "startMs": 20659,
+    "endMs": 20819,
+    "timestampMs": 20739,
+    "confidence": null
+  },
+  {
+    "text": " \"Yes,\"",
+    "startMs": 21639,
+    "endMs": 22059,
+    "timestampMs": 21849,
+    "confidence": null
+  },
+  {
+    "text": " because",
+    "startMs": 22779,
+    "endMs": 23200,
+    "timestampMs": 22990,
+    "confidence": null
+  },
+  {
+    "text": " they",
+    "startMs": 23700,
+    "endMs": 23799,
+    "timestampMs": 23750,
+    "confidence": null
+  },
+  {
+    "text": " planned",
+    "startMs": 24059,
+    "endMs": 24460,
+    "timestampMs": 24260,
+    "confidence": null
+  },
+  {
+    "text": " for",
+    "startMs": 24579,
+    "endMs": 24700,
+    "timestampMs": 24640,
+    "confidence": null
+  },
+  {
+    "text": " this.",
+    "startMs": 24779,
+    "endMs": 25119,
+    "timestampMs": 24949,
+    "confidence": null
+  },
+  {
+    "text": " That",
+    "startMs": 26339,
+    "endMs": 26540,
+    "timestampMs": 26440,
+    "confidence": null
+  },
+  {
+    "text": " call",
+    "startMs": 26659,
+    "endMs": 26999,
+    "timestampMs": 26829,
+    "confidence": null
+  },
+  {
+    "text": " took",
+    "startMs": 27479,
+    "endMs": 27679,
+    "timestampMs": 27579,
+    "confidence": null
+  },
+  {
+    "text": " 20",
+    "startMs": 28120,
+    "endMs": 28359,
+    "timestampMs": 28240,
+    "confidence": null
+  },
+  {
+    "text": " minutes,",
+    "startMs": 28759,
+    "endMs": 29179,
+    "timestampMs": 28969,
+    "confidence": null
+  },
+  {
+    "text": " but",
+    "startMs": 29900,
+    "endMs": 29979,
+    "timestampMs": 29940,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 30019,
+    "endMs": 30080,
+    "timestampMs": 30050,
+    "confidence": null
+  },
+  {
+    "text": " plan",
+    "startMs": 30139,
+    "endMs": 30359,
+    "timestampMs": 30249,
+    "confidence": null
+  },
+  {
+    "text": " behind",
+    "startMs": 30400,
+    "endMs": 30799,
+    "timestampMs": 30600,
+    "confidence": null
+  },
+  {
+    "text": " it,",
+    "startMs": 30859,
+    "endMs": 30999,
+    "timestampMs": 30929,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 31900,
+    "endMs": 31979,
+    "timestampMs": 31940,
+    "confidence": null
+  },
+  {
+    "text": " conversation",
+    "startMs": 32080,
+    "endMs": 32759,
+    "timestampMs": 32420,
+    "confidence": null
+  },
+  {
+    "text": " we",
+    "startMs": 32799,
+    "endMs": 32859,
+    "timestampMs": 32829,
+    "confidence": null
+  },
+  {
+    "text": " had",
+    "startMs": 32900,
+    "endMs": 33299,
+    "timestampMs": 33100,
+    "confidence": null
+  },
+  {
+    "text": " two",
+    "startMs": 33400,
+    "endMs": 33619,
+    "timestampMs": 33510,
+    "confidence": null
+  },
+  {
+    "text": " years",
+    "startMs": 33720,
+    "endMs": 33999,
+    "timestampMs": 33860,
+    "confidence": null
+  },
+  {
+    "text": " earlier,",
+    "startMs": 34060,
+    "endMs": 34559,
+    "timestampMs": 34310,
+    "confidence": null
+  },
+  {
+    "text": " that's",
+    "startMs": 35240,
+    "endMs": 35459,
+    "timestampMs": 35350,
+    "confidence": null
+  },
+  {
+    "text": " what",
+    "startMs": 35560,
+    "endMs": 35859,
+    "timestampMs": 35710,
+    "confidence": null
+  },
+  {
+    "text": " made",
+    "startMs": 35959,
+    "endMs": 36220,
+    "timestampMs": 36090,
+    "confidence": null
+  },
+  {
+    "text": " that",
+    "startMs": 36279,
+    "endMs": 36459,
+    "timestampMs": 36369,
+    "confidence": null
+  },
+  {
+    "text": " answer",
+    "startMs": 36579,
+    "endMs": 36979,
+    "timestampMs": 36779,
+    "confidence": null
+  },
+  {
+    "text": " possible.",
+    "startMs": 37079,
+    "endMs": 37639,
+    "timestampMs": 37359,
+    "confidence": null
+  },
+  {
+    "text": " Most",
+    "startMs": 38759,
+    "endMs": 38939,
+    "timestampMs": 38849,
+    "confidence": null
+  },
+  {
+    "text": " people",
+    "startMs": 38999,
+    "endMs": 39299,
+    "timestampMs": 39149,
+    "confidence": null
+  },
+  {
+    "text": " avoid",
+    "startMs": 39400,
+    "endMs": 40119,
+    "timestampMs": 39760,
+    "confidence": null
+  },
+  {
+    "text": " this",
+    "startMs": 40179,
+    "endMs": 40400,
+    "timestampMs": 40290,
+    "confidence": null
+  },
+  {
+    "text": " conversation.",
+    "startMs": 40479,
+    "endMs": 41299,
+    "timestampMs": 40889,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 42159,
+    "endMs": 42220,
+    "timestampMs": 42190,
+    "confidence": null
+  },
+  {
+    "text": " understand",
+    "startMs": 42299,
+    "endMs": 42720,
+    "timestampMs": 42510,
+    "confidence": null
+  },
+  {
+    "text": " why.",
+    "startMs": 42819,
+    "endMs": 43220,
+    "timestampMs": 43020,
+    "confidence": null
+  },
+  {
+    "text": " It's",
+    "startMs": 43939,
+    "endMs": 44139,
+    "timestampMs": 44039,
+    "confidence": null
+  },
+  {
+    "text": " uncomfortable.",
+    "startMs": 44200,
+    "endMs": 45119,
+    "timestampMs": 44660,
+    "confidence": null
+  },
+  {
+    "text": " It",
+    "startMs": 45739,
+    "endMs": 45859,
+    "timestampMs": 45799,
+    "confidence": null
+  },
+  {
+    "text": " forces",
+    "startMs": 45939,
+    "endMs": 46319,
+    "timestampMs": 46129,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 46380,
+    "endMs": 46479,
+    "timestampMs": 46430,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 46540,
+    "endMs": 46679,
+    "timestampMs": 46610,
+    "confidence": null
+  },
+  {
+    "text": " think",
+    "startMs": 46839,
+    "endMs": 47200,
+    "timestampMs": 47020,
+    "confidence": null
+  },
+  {
+    "text": " about",
+    "startMs": 47619,
+    "endMs": 47779,
+    "timestampMs": 47699,
+    "confidence": null
+  },
+  {
+    "text": " things",
+    "startMs": 47919,
+    "endMs": 48119,
+    "timestampMs": 48019,
+    "confidence": null
+  },
+  {
+    "text": " you'd",
+    "startMs": 48179,
+    "endMs": 48319,
+    "timestampMs": 48249,
+    "confidence": null
+  },
+  {
+    "text": " rather",
+    "startMs": 48359,
+    "endMs": 48700,
+    "timestampMs": 48530,
+    "confidence": null
+  },
+  {
+    "text": " not.",
+    "startMs": 48759,
+    "endMs": 49159,
+    "timestampMs": 48959,
+    "confidence": null
+  },
+  {
+    "text": " But",
+    "startMs": 50579,
+    "endMs": 50659,
+    "timestampMs": 50619,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 50700,
+    "endMs": 50779,
+    "timestampMs": 50740,
+    "confidence": null
+  },
+  {
+    "text": " families",
+    "startMs": 50859,
+    "endMs": 51299,
+    "timestampMs": 51079,
+    "confidence": null
+  },
+  {
+    "text": " who've",
+    "startMs": 51359,
+    "endMs": 51580,
+    "timestampMs": 51470,
+    "confidence": null
+  },
+  {
+    "text": " had",
+    "startMs": 51659,
+    "endMs": 51839,
+    "timestampMs": 51749,
+    "confidence": null
+  },
+  {
+    "text": " it,",
+    "startMs": 51919,
+    "endMs": 52159,
+    "timestampMs": 52039,
+    "confidence": null
+  },
+  {
+    "text": " they",
+    "startMs": 53060,
+    "endMs": 53259,
+    "timestampMs": 53160,
+    "confidence": null
+  },
+  {
+    "text": " call",
+    "startMs": 53380,
+    "endMs": 53799,
+    "timestampMs": 53590,
+    "confidence": null
+  },
+  {
+    "text": " when",
+    "startMs": 54099,
+    "endMs": 54259,
+    "timestampMs": 54179,
+    "confidence": null
+  },
+  {
+    "text": " something",
+    "startMs": 54380,
+    "endMs": 54759,
+    "timestampMs": 54570,
+    "confidence": null
+  },
+  {
+    "text": " goes",
+    "startMs": 54819,
+    "endMs": 54999,
+    "timestampMs": 54909,
+    "confidence": null
+  },
+  {
+    "text": " wrong,",
+    "startMs": 55059,
+    "endMs": 55359,
+    "timestampMs": 55209,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 56339,
+    "endMs": 56479,
+    "timestampMs": 56409,
+    "confidence": null
+  },
+  {
+    "text": " they're",
+    "startMs": 56679,
+    "endMs": 56819,
+    "timestampMs": 56749,
+    "confidence": null
+  },
+  {
+    "text": " scared,",
+    "startMs": 56939,
+    "endMs": 57540,
+    "timestampMs": 57240,
+    "confidence": null
+  },
+  {
+    "text": " and",
+    "startMs": 57579,
+    "endMs": 57659,
+    "timestampMs": 57619,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 57759,
+    "endMs": 57779,
+    "timestampMs": 57769,
+    "confidence": null
+  },
+  {
+    "text": " can",
+    "startMs": 57819,
+    "endMs": 57959,
+    "timestampMs": 57889,
+    "confidence": null
+  },
+  {
+    "text": " tell",
+    "startMs": 58040,
+    "endMs": 58259,
+    "timestampMs": 58150,
+    "confidence": null
+  },
+  {
+    "text": " them",
+    "startMs": 58319,
+    "endMs": 58519,
+    "timestampMs": 58419,
+    "confidence": null
+  },
+  {
+    "text": " they're",
+    "startMs": 59399,
+    "endMs": 59599,
+    "timestampMs": 59499,
+    "confidence": null
+  },
+  {
+    "text": " covered.",
+    "startMs": 59659,
+    "endMs": 60999,
+    "timestampMs": 60329,
+    "confidence": null
+  },
+  {
+    "text": " That's",
+    "startMs": 61060,
+    "endMs": 61359,
+    "timestampMs": 61210,
+    "confidence": null
+  },
+  {
+    "text": " why",
+    "startMs": 61399,
+    "endMs": 61560,
+    "timestampMs": 61480,
+    "confidence": null
+  },
+  {
+    "text": " I",
+    "startMs": 61759,
+    "endMs": 61779,
+    "timestampMs": 61769,
+    "confidence": null
+  },
+  {
+    "text": " do",
+    "startMs": 61819,
+    "endMs": 61939,
+    "timestampMs": 61879,
+    "confidence": null
+  },
+  {
+    "text": " this.",
+    "startMs": 61999,
+    "endMs": 62979,
+    "timestampMs": 62489,
+    "confidence": null
+  },
+  {
+    "text": " If",
+    "startMs": 63019,
+    "endMs": 63079,
+    "timestampMs": 63049,
+    "confidence": null
+  },
+  {
+    "text": " you've",
+    "startMs": 63119,
+    "endMs": 63239,
+    "timestampMs": 63179,
+    "confidence": null
+  },
+  {
+    "text": " been",
+    "startMs": 63259,
+    "endMs": 63419,
+    "timestampMs": 63339,
+    "confidence": null
+  },
+  {
+    "text": " putting",
+    "startMs": 63439,
+    "endMs": 63679,
+    "timestampMs": 63559,
+    "confidence": null
+  },
+  {
+    "text": " off",
+    "startMs": 63740,
+    "endMs": 63879,
+    "timestampMs": 63810,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 63939,
+    "endMs": 64039,
+    "timestampMs": 63989,
+    "confidence": null
+  },
+  {
+    "text": " review,",
+    "startMs": 64119,
+    "endMs": 64899,
+    "timestampMs": 64509,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 65359,
+    "endMs": 65439,
+    "timestampMs": 65399,
+    "confidence": null
+  },
+  {
+    "text": " situation,",
+    "startMs": 65560,
+    "endMs": 66339,
+    "timestampMs": 65950,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 66780,
+    "endMs": 66919,
+    "timestampMs": 66850,
+    "confidence": null
+  },
+  {
+    "text": " coverage,",
+    "startMs": 67019,
+    "endMs": 67600,
+    "timestampMs": 67310,
+    "confidence": null
+  },
+  {
+    "text": " what",
+    "startMs": 68339,
+    "endMs": 68439,
+    "timestampMs": 68389,
+    "confidence": null
+  },
+  {
+    "text": " you",
+    "startMs": 68479,
+    "endMs": 68579,
+    "timestampMs": 68529,
+    "confidence": null
+  },
+  {
+    "text": " actually",
+    "startMs": 68679,
+    "endMs": 69100,
+    "timestampMs": 68890,
+    "confidence": null
+  },
+  {
+    "text": " have,",
+    "startMs": 69200,
+    "endMs": 69579,
+    "timestampMs": 69390,
+    "confidence": null
+  },
+  {
+    "text": " I'm",
+    "startMs": 70319,
+    "endMs": 70539,
+    "timestampMs": 70429,
+    "confidence": null
+  },
+  {
+    "text": " here",
+    "startMs": 70619,
+    "endMs": 71219,
+    "timestampMs": 70919,
+    "confidence": null
+  },
+  {
+    "text": " for",
+    "startMs": 71299,
+    "endMs": 71439,
+    "timestampMs": 71369,
+    "confidence": null
+  },
+  {
+    "text": " that",
+    "startMs": 71479,
+    "endMs": 71659,
+    "timestampMs": 71569,
+    "confidence": null
+  },
+  {
+    "text": " conversation.",
+    "startMs": 71700,
+    "endMs": 72499,
+    "timestampMs": 72100,
+    "confidence": null
+  },
+  {
+    "text": " No",
+    "startMs": 73459,
+    "endMs": 73539,
+    "timestampMs": 73499,
+    "confidence": null
+  },
+  {
+    "text": " paperwork",
+    "startMs": 73639,
+    "endMs": 74100,
+    "timestampMs": 73870,
+    "confidence": null
+  },
+  {
+    "text": " on",
+    "startMs": 74139,
+    "endMs": 74259,
+    "timestampMs": 74199,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 74280,
+    "endMs": 74319,
+    "timestampMs": 74300,
+    "confidence": null
+  },
+  {
+    "text": " first",
+    "startMs": 74399,
+    "endMs": 74619,
+    "timestampMs": 74509,
+    "confidence": null
+  },
+  {
+    "text": " call,",
+    "startMs": 74700,
+    "endMs": 74939,
+    "timestampMs": 74820,
+    "confidence": null
+  },
+  {
+    "text": " just",
+    "startMs": 75259,
+    "endMs": 75479,
+    "timestampMs": 75369,
+    "confidence": null
+  },
+  {
+    "text": " clarity.",
+    "startMs": 75619,
+    "endMs": 76420,
+    "timestampMs": 76020,
+    "confidence": null
+  }
+]
