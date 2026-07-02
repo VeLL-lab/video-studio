@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DAJA AI — Video Service (MVP)</title>
+<style>
+  body { font-family: -apple-system, Inter, sans-serif; max-width: 640px; margin: 60px auto; color: #2A2620; background: #F2EBE0; }
+  h1 { color: #C4714A; font-size: 24px; }
+  form, .status-box { background: #FFFFFF; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(60,45,30,0.12); margin-bottom: 24px; }
+  label { display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #7A7060; }
+  input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1.5px solid rgba(42,38,32,0.15); font-size: 15px; box-sizing: border-box; }
+  button { margin-top: 24px; background: #C4714A; color: white; border: none; padding: 14px 24px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #status { display: none; }
+  .stage-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(42,38,32,0.08); }
+  .stage-row.active { color: #C4714A; font-weight: 700; }
+  video { width: 100%; border-radius: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <h1>DAJA AI — Video Service (MVP)</h1>
+  <p>Upload raw footage + a short brief. The pipeline runs unattended and produces a finished video.</p>
+
+  <form id="uploadForm">
+    <label>Raw video file</label>
+    <input type="file" name="file" accept="video/*" required />
+
+    <label>Target duration (seconds)</label>
+    <input type="number" name="target_duration_s" value="45" min="10" max="180" />
+
+    <label>Language</label>
+    <select name="language">
+      <option value="en">English</option>
+      <option value="yue">Cantonese (粵語)</option>
+      <option value="zh">Mandarin (普通話)</option>
+    </select>
+
+    <label>Style preset</label>
+    <select name="style_preset">
+      <option value="daja-default">daja-default</option>
+      <option value="xiaojin-editorial">xiaojin-editorial</option>
+    </select>
+
+    <label>Notes (optional — anything specific you want included)</label>
+    <textarea name="notes" rows="3"></textarea>
+
+    <button type="submit" id="submitBtn">Start</button>
+  </form>
+
+  <div class="status-box" id="status">
+    <div id="stageList"></div>
+    <div id="resultBox"></div>
+  </div>
+
+<script>
+const STAGES = ["queued", "edit", "research", "scene", "compose", "qa", "done"];
+
+const form = document.getElementById("uploadForm");
+const statusBox = document.getElementById("status");
+const stageList = document.getElementById("stageList");
+const resultBox = document.getElementById("resultBox");
+const submitBtn = document.getElementById("submitBtn");
+
+function renderStages(current) {
+  stageList.innerHTML = STAGES.map(s => {
+    const isActive = current.startsWith(s);
+    return `<div class="stage-row ${isActive ? "active" : ""}">${s}</div>`;
+  }).join("");
+}
+
+async function poll(jobId) {
+  const res = await fetch(`/jobs/${jobId}`);
+  const job = await res.json();
+  renderStages(job.current_stage || job.status);
+
+  if (job.status === "done") {
+    resultBox.innerHTML = `<p><strong>Done.</strong></p><video controls src="/jobs/${jobId}/video"></video>`;
+    return;
+  }
+  if (job.status === "failed") {
+    resultBox.innerHTML = `<p style="color:#CF5448"><strong>Failed:</strong> ${job.error || "unknown error"}</p>`;
+    return;
+  }
+  setTimeout(() => poll(jobId), 3000);
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Uploading...";
+
+  const data = new FormData(form);
+  const res = await fetch("/jobs", { method: "POST", body: data });
+  if (!res.ok) {
+    alert("Upload failed: " + (await res.text()));
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Start";
+    return;
+  }
+  const { job_id } = await res.json();
+  statusBox.style.display = "block";
+  submitBtn.textContent = "Running...";
+  poll(job_id);
+});
+</script>
+</body>
+</html>

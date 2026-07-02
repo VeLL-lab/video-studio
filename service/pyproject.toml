@@ -1,0 +1,17 @@
+[project]
+name = "daja-video-service"
+version = "0.1.0"
+description = "Autonomous director-pipeline orchestrator — service layer MVP"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9",
+    "claude-agent-sdk>=0.1.0",
+    "python-dotenv>=1.0",
+    "requests>=2.32",
+]
+
+[tool.uv]
+package = false

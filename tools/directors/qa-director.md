@@ -47,6 +47,16 @@ Run before ANY render (draft or final). This is the gatekeeper stage — if any 
 
 □ Short caption guard: dur < 200 ? 1 : interpolate(...)
   - Phrases < 200ms have startMs+80 > endMs-60 → non-monotonic crash
+
+□ Caption completeness vs. video duration
+  - ElevenLabs Scribe can occasionally drop real spoken content near a clip's tail and
+    replace it with a short hallucinated phrase (confirmed during edit-director
+    automation — not just boundary noise, actual words missing from the transcript).
+    Sanity check: does captions.json's last phrase's endMs land within ~500ms of the
+    video's actual duration, and does the last phrase's text plausibly match what the
+    speaker would say to close the video (not a stray 1-3 character fragment)? If the
+    last phrase looks truncated or nonsensical, flag it — this is a transcription
+    defect, not something compose-director can fix by rewording.
 ```
 
 ## QA Stills Protocol

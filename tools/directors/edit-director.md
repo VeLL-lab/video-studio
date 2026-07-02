@@ -27,6 +27,13 @@ Watch the raw footage. Mark:
 
 Target 60-70% of raw duration. 100% of raw is never clean.
 
+**Never let the first kept segment start before the first spoken word.** Confirmed by
+direct testing: leaving even ~1s of lead-in silence/room-tone in the kept range causes
+Scribe to hallucinate a garbage word into that silent stretch once it's re-encoded with
+a fade-in (Step 2 of `cut_source.py`'s 15ms fade). Snap the first segment's start to the
+first word's own timestamp (+ ~50ms padding), never earlier. Same at the tail — no
+trailing dead air past the last word (+ ~80ms padding).
+
 Write `scripts/cut_source.py`:
 ```python
 import subprocess, os
@@ -79,10 +86,23 @@ with open("public/source.mp4","rb") as f:
         "https://api.elevenlabs.io/v1/speech-to-text",
         headers={"xi-api-key": api_key},
         files={"file": ("source.mp4", f, "video/mp4")},
-        data={"model_id":"scribe_v1","language_code":"yue"}  # yue for Cantonese, en for English
+        data={
+            "model_id":"scribe_v1",
+            "language_code":"yue",  # yue for Cantonese, en for English
+            "timestamps_granularity":"word",  # NOT optional — see warning below
+        }
     )
 data = resp.json()
 ```
+
+**`timestamps_granularity: "word"` is mandatory, not a nice-to-have.** Confirmed by
+direct testing (service-layer edit-director automation, first unattended run): omitting
+this field makes Scribe silently return degenerate word timing — multiple consecutive
+words sharing an identical `start == end` timestamp — plus a spurious few-hundred-ms
+hallucinated prefix before real speech starts (e.g. garbage characters transcribed from
+room tone / lead-in silence). This corrupts `pack_phrases`' gap-detection (Step 3 below),
+collapsing what should be 20-35 natural phrases into 3-4 giant multi-sentence blobs.
+Symptom to watch for: captions.json has far fewer, far longer entries than expected.
 
 Extract phrase-level captions (NOT word-level tokens):
 
