@@ -187,7 +187,6 @@ Style is controlled by independent, parallel files — one file per style, never
 |---|---|---|
 | `xiaojin-editorial` | `CLAUDE-xiaojin-editorial.md` | User explicitly names it — floating-card editorial look, warm/dark modes |
 | `daja-default` | `CLAUDE-daja-default.md` | **Fallback** — used when no preset is named in the prompt |
-| `xiaohongshu-style` | `CLAUDE-xiaohongshu-style.md` | User explicitly names it — raw/native talking-head look, no motion graphics layer |
 | Extended techniques | `CLAUDE-extended-techniques.md` | Component-level moves (transitions, text effects, B-roll treatments) — mix into any style above, referenced by name, not a style on its own |
 
 To invoke a preset: mention its name in your prompt, e.g. "Edit raw/myvideo.mp4 — use `xiaojin-editorial` style." Without a name, apply `daja-default`.
