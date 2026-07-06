@@ -9,7 +9,7 @@ from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadF
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-from models import Job, JobBrief, Language, StagePreset
+from models import FactSheet, Job, JobBrief, Language, StagePreset
 from orchestrator import run_pipeline
 
 SERVICE_DIR = Path(__file__).parent
@@ -69,6 +69,13 @@ async def create_job(
     language: Language = Form(Language.en),
     style_preset: StagePreset = Form(StagePreset.daja_default),
     notes: str = Form(""),
+    fact_name_en: str = Form(""),
+    fact_name_zh: str = Form(""),
+    fact_title_en: str = Form(""),
+    fact_title_zh: str = Form(""),
+    fact_company: str = Form(""),
+    fact_license_no: str = Form(""),
+    fact_contact: str = Form(""),
 ) -> dict:
     job_id = uuid.uuid4().hex[:12]
     job_dir = scaffold_job_dir(job_id)
@@ -84,6 +91,15 @@ async def create_job(
         language=language,
         style_preset=style_preset,
         notes=notes,
+        facts=FactSheet(
+            name_en=fact_name_en,
+            name_zh=fact_name_zh,
+            title_en=fact_title_en,
+            title_zh=fact_title_zh,
+            company=fact_company,
+            license_no=fact_license_no,
+            contact=fact_contact,
+        ),
     )
     job = Job(id=job_id, brief=brief, raw_filename=raw_path.name)
     job.save(GENERATED_ROOT)

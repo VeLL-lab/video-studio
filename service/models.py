@@ -30,11 +30,31 @@ class Language(str, Enum):
     zh = "zh"
 
 
+class FactSheet(BaseModel):
+    """Canonical on-screen facts, supplied once at submission time.
+
+    Every field is optional. A blank field is NOT license to invent — downstream
+    stages must fall back to exactly what's spoken in the transcript (e.g. if the
+    speaker says "I'm Dickson" and name_en is blank here, on-screen text must show
+    "Dickson", never a guessed/completed surname). See tools/directors/research-director.md
+    and compose-director.md for how this gets merged with the transcript.
+    """
+
+    name_en: str = ""
+    name_zh: str = ""
+    title_en: str = ""
+    title_zh: str = ""
+    company: str = ""
+    license_no: str = ""
+    contact: str = ""
+
+
 class JobBrief(BaseModel):
     target_duration_s: int = Field(45, ge=10, le=180)
     language: Language = Language.en
     style_preset: StagePreset = StagePreset.daja_default
     notes: str = ""
+    facts: FactSheet = Field(default_factory=FactSheet)
 
 
 class StageCost(BaseModel):

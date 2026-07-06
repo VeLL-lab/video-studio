@@ -1,0 +1,109 @@
+[
+  {
+    "text": "I don't go anywhere without a watch.",
+    "startMs": 79,
+    "endMs": 2059,
+    "confidence": -0.009052425622940063,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Even if I'm going abroad literally for a few days,",
+    "startMs": 2379,
+    "endMs": 4679,
+    "confidence": -0.1816549003124237,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "I'm bringing a watch roll with me.",
+    "startMs": 4880,
+    "endMs": 6199,
+    "confidence": -0.14455166459083557,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Watches are something that I've been infatuated with from the time I",
+    "startMs": 6719,
+    "endMs": 9699,
+    "confidence": -0.22638478875160217,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "was eight years old when I",
+    "startMs": 9779,
+    "endMs": 10840,
+    "confidence": -0.09050614386796951,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "bought my first Timex from 15 pounds.",
+    "startMs": 10899,
+    "endMs": 13559,
+    "confidence": -0.3909810483455658,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "I remember I got it from Argos here in London,",
+    "startMs": 13639,
+    "endMs": 16159,
+    "confidence": -0.02634189836680889,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "saved up for a couple weeks for it,",
+    "startMs": 16680,
+    "endMs": 18120,
+    "confidence": -0.5760729908943176,
+    "lowConfidenceWords": [
+      "weeks"
+    ]
+  },
+  {
+    "text": "and my watch collecting journey really started when",
+    "startMs": 18260,
+    "endMs": 19979,
+    "confidence": -0.04752353951334953,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "I was 18 and I bought my first Rolex.",
+    "startMs": 20000,
+    "endMs": 21760,
+    "confidence": -0.09622990100372893,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "So, at this point, I've probably owned",
+    "startMs": 21799,
+    "endMs": 24039,
+    "confidence": -0.05930029413957527,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "50 plus watches.",
+    "startMs": 25079,
+    "endMs": 26099,
+    "confidence": -0.1475556492805481,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "On the wrist at my moment is my favorite piece ever,",
+    "startMs": 26659,
+    "endMs": 28840,
+    "confidence": -0.038152266293764114,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "the Patek Philippe Nautilus 5711R.",
+    "startMs": 29159,
+    "endMs": 31899,
+    "confidence": -0.0027563695330172777,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "If I had to have one watch the rest of my life, it would be this.",
+    "startMs": 32860,
+    "endMs": 35099,
+    "confidence": -0.4287925064563751,
+    "lowConfidenceWords": []
+  }
+]

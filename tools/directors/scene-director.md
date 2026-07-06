@@ -24,7 +24,14 @@ Duration: [Xs clean cut]
 FPS: [25 or 30]
 Total frames: [duration × fps]
 Canvas: 1080×1920 (9:16 portrait)
+Source ratio: [width/height] → [cover-fit | contain-fit]
 ```
+
+Also compute `sourceRatio = width / height` from the already-probed video dimensions and
+compare it against 0.565 (both SpeakerCard modes' box ratio, per compose-director.md).
+Within ±12% → cover-fit (near-zero crop); outside that → contain-fit with a styled
+letterbox (never a plain crop). Record the result here so compose-director doesn't have
+to re-derive it.
 
 ### Step 2 — Section boundaries → chapter frames
 Map each content-map section to its start frame. Frame = (timestamp_seconds × fps).
@@ -32,8 +39,8 @@ Map each content-map section to its start frame. Frame = (timestamp_seconds × f
 ```
 CHAPTERS
 ─────────────────────────────────────────────────────────
-0         INTRO      (speaker card large, title overlay)
-[frame]   SECTION 1  name in zh + en
+0         INTRO      (Dominant mode, title overlay)
+[frame]   SECTION 1  name in zh + en, MODE: Dominant | Workflow
 [frame]   SECTION 2  ...
 [frame]   CTA        always last section, ~10% of duration
 ```
@@ -55,12 +62,37 @@ BEAT SCHEDULE
 
 For the beat frame: use `transcript.words.find(w => w.word includes "[keyword]").start × fps`.
 
+### Step 3b — Pacing schedule (fast-cut, platform-appropriate)
+
+At least one visual event (overlay in/out, mode transition Dominant↔Workflow, chip
+appear/disappear) at least every ~3s of runtime — never leave a 4s+ stretch with no
+visual change, matching the fast-paced, short-attention-span convention of short-form
+social platforms. If the keyword-anchored beat schedule from Step 3 leaves a gap longer
+than that, insert a lightweight "pulse" event (a chip, a chapter-nav update, a
+caption-only beat) to fill it — don't force an unrelated data overlay just to hit the
+density target.
+
+**Beats vs. chapters — these are different knobs, don't conflate them:**
+- **Beats** = pacing-level visual events (this step). No cap — density-driven.
+- **Chapters** = nav-level section boundaries (Step 2). Still capped at 4 — this is a
+  layout/pinning constraint (ChapterNav width, see Rules), not a pacing lever. Faster
+  pacing comes from more beats within a chapter, never from more chapters.
+
+```
+PACING CHECK
+─────────────────────────────────────────────────────────
+Section [name]: [duration]s, [N] beats → max gap [Xs] ✓/✗
+```
+
 ### Step 4 — Zone allocation
-For each section, define what occupies the content zone (below speaker card, above caption zone).
 
-Speaker card occupies y=100–820 during workflow mode (720px height). Content zone is y=840–1800 (960px). Caption zone is always y=1830 (bottom=90). BrandBar at y=1848. These are pinned — do not move them.
+For each section, decide the **MODE** first:
+- **Dominant** (default) — near-full-bleed card (see compose-director.md); data points render as beat-anchored InfoCard clusters directly on the content zone.
+- **Workflow** — only when the section explains a framework/mechanism that genuinely needs full-canvas graphic space (your own test: "does this need real visuals and room to explain, or would the face-cam alone suffice?"). The speaker shrinks to the bottom-right corner pip. Keep these sections short — 3-6s target — so the face-first identity isn't lost for long stretches.
 
-For each section, decide:
+Pinned zones (do not move): `NAV` y=0–88 (ChapterNav), `CAPTION` bottom=90, `BRAND` y=1848, `PROG` y=1912. In Dominant mode the content zone is CONTENT_TOP=100 down to ~1808 (the card itself, per compose-director.md). In Workflow mode the same zone applies minus the pip's footprint (x=740–1040, y=1200–1731) — a much larger content zone than the old top-anchored Workflow card left available.
+
+For each section, decide what fills the content zone:
 | Zone type | Use when | Components |
 |---|---|---|
 | Info card cluster | Data-heavy section | 2–4 pill rows, spring stagger |
@@ -69,7 +101,7 @@ For each section, decide:
 | Concept reveal | Topic intro | Typing animation + pipeline chips |
 | Outro | After footage end | Name card + role + CTA pill on cream |
 
-Content must fill ≥80% of the zone at the section midpoint frame. If a zone will be <80% filled, flag it here for additional elements.
+Content must fill ≥80% of the zone at the section midpoint frame. If a zone will be <80% filled, flag it here for additional elements — or reconsider whether this section actually needs Workflow mode at all.
 
 ### Step 5 — Overlay card spec
 For each info card cluster, specify the exact rows:
@@ -87,12 +119,13 @@ CLUSTER: [id]
 ### Step 6 — Output: `scene-plan.md`
 
 Write a complete plan with:
-1. Video spec
-2. Chapter list (zh/en/frame)
+1. Video spec (incl. source ratio / fit-mode)
+2. Chapter list (zh/en/frame, MODE per section)
 3. Beat schedule (all keyword frames, all overlay start frames)
-4. Zone allocation per section
-5. Cluster specs for all data overlays
-6. Outro design (cream bg, name, role, CTA)
+4. Pacing check (beat density per section)
+5. Zone allocation per section (MODE + content zone contents)
+6. Cluster specs for all data overlays
+7. Outro design (cream bg, name, role, CTA)
 
 This file becomes the source of truth for `src/generated/timeline.ts`.
 
@@ -103,4 +136,6 @@ This file becomes the source of truth for `src/generated/timeline.ts`.
 - **CTA section must include a terracotta pill** — question text alone leaves 400-500px empty
 - **Outro is always cream background** — no frozen video, no dark overlay
 - **ComplianceBar (if regulatory content)** — must be persistent every frame from f0
-- **Maximum 4 chapters** — more breaks the ChapterNav layout at 1080px width
+- **Maximum 4 chapters** — more breaks the ChapterNav layout at 1080px width, not a pacing lever
+- **Beats are uncapped, chapters are not** — get faster pacing via beat density within a chapter (Step 3b), never by adding more chapters
+- **Dominant mode is the default; Workflow mode is the exception** — only use it where a framework/mechanism genuinely needs full-canvas graphic space, and keep it short (3-6s target)

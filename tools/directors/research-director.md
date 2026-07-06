@@ -17,6 +17,18 @@ Answer 4 questions before production begins:
 
 ## Process
 
+### Step 0 — Fact Sheet intake (do this before reading the transcript)
+
+The caller supplies a Fact Sheet: name (EN/ZH), title (EN/ZH), company, license number,
+contact — every field optional. This is the ceiling on what may ever appear as a name,
+title, company, or credential on screen. It does not get re-derived or corrected — it's
+supplied as-is by the user.
+
+For any field left blank, the value comes from the transcript instead, verbatim — never
+completed or guessed. Example: if the Fact Sheet's `name_en` is blank and the speaker
+says "I'm Dickson" with no surname anywhere in the transcript, the resolved name is
+exactly `Dickson` — not a name you complete from context, training data, or plausibility.
+
 ### Step 1 — Transcript content map
 Read the full transcript. Extract:
 - **Section boundaries**: natural topic shifts (when speaker changes subject)
@@ -52,6 +64,24 @@ DATA POINTS
 ...
 ```
 
+### Step 2b — Facts table (name/title/company/credentials)
+Resolve every identity/regulatory fact by merging the Step 0 Fact Sheet with the
+transcript — Fact Sheet wins when both give a value; a blank Fact Sheet field falls back
+to the verbatim transcript quote; if neither has it, leave the field empty (do not fill
+it with a plausible-sounding guess).
+
+```
+FACTS
+─────────────────────────────────────────────────────────
+name_en    → "Dickson"        → source: transcript [0:04] (Fact Sheet left blank)
+name_zh    → ""                → source: not given, not spoken
+title_en   → "AI Educator"    → source: Fact Sheet
+company    → "DAJA AI"        → source: Fact Sheet
+license_no → ""                → source: not given
+contact    → "wa.me/..."      → source: Fact Sheet
+...
+```
+
 ### Step 3 — Tone classification
 Pick ONE primary tone for the whole video. This drives color mode selection in the compose director.
 
@@ -72,6 +102,7 @@ Only flag b-roll if it would genuinely replace a dead zone (>400px empty space b
 A `production-brief.md` file in the project folder with:
 - Content map (timestamped sections)
 - Hard data table (values + source timestamps)
+- **Facts table** (name/title/company/license/contact — each tagged with its source: Fact Sheet or transcript quote+timestamp; see Step 2b)
 - Tone classification + color mode decision
 - B-roll availability notes (optional)
 - Suggested chapter names (zh + en, max 4 characters each in Chinese)
@@ -79,6 +110,7 @@ A `production-brief.md` file in the project folder with:
 ## Rules
 
 - **Verify all numbers against transcript audio** — do not assume. If a number sounds ambiguous, flag it.
+- **Never invent or complete a name, title, company, or credential.** Same standard as numbers: source strictly from the Fact Sheet or a verbatim transcript quote. A partial spoken name (first name only, no surname given) stays partial — do not complete it, even if a plausible-sounding surname seems obvious.
 - **Chapter names must match what the speaker actually discusses** — not what sounds editorial. 4 sections max.
 - **Tone is decided here, not in compose** — all downstream stages inherit this decision.
 - Do not begin scene planning until the content map is complete and data points are confirmed.

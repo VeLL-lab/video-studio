@@ -135,6 +135,9 @@ Run this before triggering ANY render (draft or final). Failure on any item scor
 □ No caption div overlapping section cards or tool items (verify with stills at each section midpoint)
 □ Chips/bubbles/icons are large enough to fill their zone — emoji ≥ 44px, label ≥ 20px for pipeline chips; anything smaller creates empty whitespace and reads as "empty section"
 □ CTA and outro sections: content must span at least 60% of the available zone vertically — add a terracotta pill or secondary CTA if the question text alone leaves > 400px empty below it
+□ Every beat's entrance frame is within ~8 frames of the caption phrase/word it illustrates (check the beat's `start` in timeline.ts against captions.json's `startMs * fps`) — a few frames of lead-in is fine, lagging the words is not
+□ No two beats occupying the *same screen position* overlap — a new beat's entrance frame is not earlier than the previous occupant's `end` + its exit-fade duration (check consecutive beats sharing a position in timeline.ts). Beats in genuinely different positions (e.g. two intro chips on opposite edges) are exempt. **This rule also governs a content cluster vs. the SpeakerCard's own mode-transition schedule**: if SPEAKER_MODE_SCHEDULE has a transition completing at frame N (running N-20 to N), any cluster occupying that same screen region must have its `end` at or before N-20 — not the chapter boundary the cluster happens to share — so it is fully gone (opacity 0) before the card starts moving through/into that space. General principle: when animation/element B is about to appear (or the card is about to move somewhere), animation/element A occupying that space must have *already* finished disappearing, not be fading out concurrently. Confirmed production bug: an InfoCard's `end` was set to the chapter frame instead of the shrink-start frame, so it was still visible mid-fade while the SpeakerCard was already shrinking into the same position, visibly covering the shrinking face-cam.
+□ No content-zone gap while the card is shrunk (Workflow mode) exceeds ~60 frames (2s) with nothing scheduled — either grow the card back to Intro size to fill that stretch (e.g. across a compliance-disclaimer sentence with no dedicated graphic) or restructure the shrink windows so they only span continuous graphic coverage
 ```
 
 ### 9. Score before you ship — the quality rubric (self-refining)
@@ -149,7 +152,12 @@ Score the current composition out of 100 on each of these:
 3. Cards / overlays — relevance to spoken content, placement, animation quality
 4. Reference match — how closely the style matches the provided reference screenshots
 5. Overall visual cohesion — does it feel like one polished piece?
-6. Minor mistakes — are any pre-render checklist items violated? Score 0 if any item fails:
+6. Beat-to-caption sync — does every graphic's entrance land within ~8 frames of the caption phrase/word it illustrates (cross-check the beat's `start` in timeline.ts against captions.json's `startMs * fps`)? A beat popping in visibly before its words works as a small lead-in; a beat lagging the words it's supposed to illustrate does not. Score 0 if any beat lags its caption by more than ~10 frames, or list the specific beats that are early/late.
+7. Beat spacing — three failure modes, all score 0 if found:
+   - **Overlapping beats in the same position**: a new beat's card/graphic appears before the previous occupant of that screen position has fully faded out (list the two beats and the overlapping frame range).
+   - **Dead content-zone space**: the card is shrunk (Workflow mode) but no beat graphic is active for a stretch of more than ~60 frames — list the gap's frame range. Fix by growing the card back to Intro size for that stretch (see SpeakerCard schedule below) rather than leaving empty cream space.
+   - **Cluster vs. card-transition overlap**: a content cluster is still visible (even mid-fade) while the SpeakerCard is moving through/into that same screen region on a Dominant↔Workflow transition. Check every SPEAKER_MODE_SCHEDULE entry: the cluster occupying that space must have `end` ≤ (entry.frame - 20), not the chapter boundary. Take stills just before and just after each transition's start frame — the outgoing cluster must be fully gone in the second, never partially visible in both.
+8. Minor mistakes — are any pre-render checklist items violated? Score 0 if any item fails:
    - Card bottom ≤ 1800px in every section (BrandBar at y=1848)
    - Captions at bottom=90 throughout — no per-section overrides
    - Content fills ≥ 80% of available zone at section midpoint
@@ -162,11 +170,13 @@ Score the current composition out of 100 on each of these:
 For each score below 70, list the specific frames or moments that dragged it down.
 ```
 
+**SpeakerCard mode schedule** (generalizes the old single shrink/regrow pair): the card can shrink and grow *more than once* per video if the content calls for it. Define an ordered list `[{frame, mode: "intro"|"workflow"}, ...]` in timeline.ts; the card interpolates between consecutive entries over the usual 20-frame transition. Use this to both keep beats packed tightly against their captions (no need to stretch one beat's hold time to avoid a gap) and to satisfy the dead-space rule above by inserting an `"intro"` entry across any stretch with no content-zone graphic.
+
 **Self-refinement loop (no user prompting required):**
-1. Score all six criteria
+1. Score all eight criteria
 2. If any score is below 70 → identify the lowest-scoring criterion → fix *that layer only* (don't touch others) → re-score
-3. Repeat until all six hit 70+ or until three consecutive iterations produce no improvement (then surface the blocker to the user instead of looping endlessly)
-4. Only once all six are 70+ → confirm with the user → trigger final export
+3. Repeat until all eight hit 70+ or until three consecutive iterations produce no improvement (then surface the blocker to the user instead of looping endlessly)
+4. Only once all eight are 70+ → confirm with the user → trigger final export
 
 Use the per-criterion breakdown (not the overall average) to decide what to fix — a low transitions score means one type of fix, a low reference-match score means a different one. Fix one criterion per iteration to avoid regressions.
 

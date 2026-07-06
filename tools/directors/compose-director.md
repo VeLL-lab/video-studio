@@ -7,6 +7,39 @@ description: Full xiaojin-editorial style codex for Remotion composition. Read t
 
 This is the canonical style reference for all DAJA AI video productions. Every decision here has been confirmed through production runs. Do not deviate without explicit user instruction.
 
+**Keyword: "xhs style" / "post-xhs style" refers to THIS file** — Dominant mode (960×1700 card used for most of the runtime) + Workflow mode as a ratio-matched corner pip (300×531) + 48px captions + ratio/crop policy. For the prior layout (Intro/Workflow as differently-shaped cards, 40px captions), see `compose-director.legacy-split-layout.md`, keyword **"pre-xhs style."**
+
+## Facts — source of truth (MANDATORY, before writing any component)
+
+`production-brief.md` contains a FACTS table (name/title/company/license/contact),
+already merged from the user's Fact Sheet and the verbatim transcript by research-director.
+Before writing a single component:
+
+1. Write `src/generated/facts.ts` exporting exactly those resolved values:
+   ```typescript
+   export const FACTS = {
+     nameEn: "Dickson", nameZh: "",
+     titleEn: "AI Educator", titleZh: "",
+     company: "DAJA AI",
+     licenseNo: "",
+     contact: "",
+   } as const;
+   ```
+2. Every component that renders a name, title, company, or credential imports from it:
+   `import { FACTS } from "../generated/facts"`. **Never type a name/title/company/number
+   literal directly into JSX** — if `facts.ts` doesn't have the value, it isn't verified,
+   and it doesn't go on screen.
+3. If a FACTS field is empty, the corresponding UI element either omits that line
+   (e.g. no license row if `licenseNo` is empty) or renders nothing — it is never
+   filled with an invented value. An empty field is not an invitation to guess.
+
+**This is the fix for a confirmed production bug**: a prior build hardcoded a
+speaker's on-screen name as "Dickson Lee" directly in a component when the speaker
+only ever said "Dickson" — no surname exists anywhere in that project's transcript.
+The name was typed by the agent composing the scene, not sourced from anything
+verifiable. `facts.ts` closes that gap by making "not hardcoded, always imported"
+mechanically checkable in QA (see qa-director's Factual/textual accuracy criterion).
+
 ## Canvas & Theme
 
 ```typescript
@@ -56,30 +89,37 @@ Never reorder these. Chrome must always be visible (never hidden by section cont
 
 ## SpeakerCard
 
-- **Never full-bleed** — always a floating rounded-corner card with shadow and white border
-- Intro mode: `x=60, y=100, w=960, h=1700` (near-full portrait, bottom = 1800 ✓)
-- Workflow mode: `x=40, y=100, w=1000, h=900` (MINIMUM 900px — 720px is too short for a portrait source)
-- Transition: APPLE easing `Easing.bezier(0.25, 0.1, 0.25, 1.0)` over 20 frames
-- `objectFit: "cover"` — objectPosition MUST be calibrated per source (see rule below)
-- Style: `borderRadius: 24`, `border: "5px solid #FFFFFF"`, drop shadow + inset highlight
+- **Never full-bleed** — always a floating rounded-corner card with shadow and white border. This is the core brand identity; do not remove it in pursuit of a platform-native look (a platform-appropriate face-dominant feel comes from making the card big and using it for most of the runtime, not from removing the card).
+- **Dominant mode** (default — use for most of the runtime, not just an opening beat): `x=60, y=100, w=960, h=1700` (near-full portrait, bottom = 1800 ✓, ratio 0.565). This was formerly called "Intro mode" and used only for the first 3s — it's now the default state throughout, which is how the majority of runtime stays face-first without dropping the card treatment.
+- **Workflow mode** (shrink state — use only when a section genuinely needs full-canvas graphic space to explain a framework/mechanism): a small corner pip, NOT the old 1000×900 shape. `x=740, y=1200, w=300, h=531` (bottom=1731, clear of BrandBar at 1848; ratio 0.565 — same as Dominant mode). Bottom-right corner placement reuses the existing "B-roll screen-recording" pip pattern already documented in CLAUDE.md's xiaojin-editorial preset.
+- **Why the ratio changed from the old Workflow mode:** the old 1000×900 shape (ratio 1.11, landscape-ish) was a different shape from Intro mode's 960×1700 (ratio 0.565, portrait), which is exactly why a full `objectFit:"cover"` crop was needed on every transition. Keeping both modes at the same ~0.565 ratio (matching a typical vertical selfie/webcam source) means the transition is a clean scale-down, not a reshape — cropping stays minimal by construction. See the ratio/crop policy below for sources that don't match this ratio at all.
+- Transition: APPLE easing `Easing.bezier(0.25, 0.1, 0.25, 1.0)` over 20 frames.
+- `objectFit`: see ratio/crop policy below.
+- Style: `borderRadius: 24`, `border: "5px solid #FFFFFF"`, drop shadow + inset highlight — same in both modes.
 - Grade filter: `contrast(1.05) brightness(1.02) saturate(1.04)` + top scrim `rgba(20,12,6,0.22)→transparent`
 - Outro fade: opacity 1.0 → 0.0 over 20 frames from OUTRO_FROM (not 40 — 20 is snappier)
 
+### Ratio / crop policy (extends the calibration discipline below to sources that don't match the card ratio)
+
+Compute `sourceRatio = video width / height` (already probed by edit-director). Compare against 0.565 (both card modes' ratio):
+- Within ±12% (typical vertical selfie/webcam footage) → `objectFit: "cover"` + calibrate `objectPosition` per the procedure below — cropping stays minimal.
+- Outside that (e.g. landscape source) → `objectFit: "contain"` instead of forcing a crop, with the letterbox bars filled by a second, blurred+darkened copy of the same footage (`filter: blur(40px) brightness(0.5)`) rather than a plain black/empty bar.
+
 ### objectPosition Calibration (MANDATORY — do this BEFORE writing section components)
 
-The subject's face position varies per source video. Never hardcode a value without verifying:
+The subject's face position varies per source video. Never hardcode a value without verifying. Calibrate separately for each mode actually used in a build (Dominant mode always; Workflow mode only if the scene plan includes a section that needs it):
 
-1. Set `WORKFLOW.objPos = 50` as initial guess
-2. Render still at first workflow-mode frame: `npx remotion still ... --frame=<S_FIRST_SECTION> --scale=0.5`
+1. Set `objPos = 50` as initial guess for the active mode.
+2. Render still at the first frame of that mode: `npx remotion still ... --frame=<N> --scale=0.5`
 3. In the still: face must be at 20–40% from top of the card, with chest/shoulders visible in lower portion
 4. If face too low (>50% from top) → decrease objPos
 5. If face too high / body cut off → increase objPos
 6. Formula: `objPos ≈ (face_center_y_in_source / source_height) * 100`
-7. Re-render still until correct, then document: `// objPos=61: face center at y≈440/850 of source`
+7. Re-render still until correct, then document per mode: `// Dominant objPos=61: face center at y≈440/850 of source`
 
-**Why this matters:** A 1000×900 landscape card with a portrait 478×850 source scales at 2.09×, showing only 431px of original height. Wrong objPos puts the face at the bottom with all background above, or cuts off the top of the head. User has flagged "don't just cut half of my body and only leave my head hanging" — body + face must both be visible in workflow mode.
+**Why this matters:** matching the card's ratio to the source (see above) means most builds need only a small objPos nudge, not a rescue from a shape mismatch. User has flagged "don't just cut half of my body and only leave my head hanging" — body + face must both be visible in every mode used.
 
-**CONTENT_TOP after workflow card:** with h=900, card bottom = y+h = 100+900 = 1000. Set `CONTENT_TOP = 1040` in all section components (40px gap below card). Available content zone: 1040 to ~1808 = 768px.
+**CONTENT_TOP with the repositioned Workflow pip:** since Workflow mode is now a small bottom-right corner pip rather than a top-anchored card, the content zone opens up dramatically. Set `CONTENT_TOP = 100` (same top as Dominant mode, just below NAV) and lay out InfoCards/StepCards across the full width, avoiding only the pip's footprint (`x=740–1040, y=1200–1731`). Available content zone: roughly 100–1808 minus that corner — well over double the old 768px "Workflow mode" content zone.
 
 ## ChapterNav
 
@@ -173,7 +213,7 @@ Layout: single row with `→` connectors, centered, stagger 8 frames each.
 
 ## Captions — Karaoke Style (ALWAYS REQUIRED)
 
-Every build must include animated captions. This is non-negotiable.
+Every build must include animated captions. This is non-negotiable — the karaoke color-sweep is a signature piece of our style, not something to trade away for platform fit. What DOES adapt for platform convention (XHS creators lean heavily on captions) is size: bumped from 40px to 48px for more prominence, everything else about the treatment (pill, sweep, timing) is unchanged.
 
 ```typescript
 // Container
@@ -188,7 +228,7 @@ borderRadius: 12
 padding: "10px 28px"
 
 // Text — karaoke char-by-char reveal
-fontSize: 40, fontWeight: 700
+fontSize: 48, fontWeight: 700          // bumped from 40 for platform-appropriate prominence
 // Spoken chars: COLOR.terracotta
 // Upcoming chars: "#FFFFFF"
 // progress = interpolate(ms, [phrase.startMs, phrase.endMs], [0, chars.length])
@@ -223,14 +263,20 @@ Transition: a 3px terracotta vertical wipe line sweeps left→right in 20 frames
 Layout (top to bottom, all on cream):
 ```
 y=240   "DAJA AI"       Inter 16px weight 700, terracotta, letterSpacing 7, uppercase
-y=280   Name            TC 100px weight 800, ink — the hero element
+y=280   Name            TC 100px weight 800, ink — the hero element — {FACTS.nameZh || FACTS.nameEn}, NEVER a typed literal
 y=520   Gradient line   terracotta→orange, h=3, w animates 0→220px
-y=550   Role            Inter 20px weight 600, inkSoft, letterSpacing 4, uppercase
+y=550   Role            Inter 20px weight 600, inkSoft, letterSpacing 4, uppercase — {FACTS.titleZh || FACTS.titleEn}
 y=680   Separator       h=1, color: line
 y=730   CTA question    TC 56px weight 700, 2 lines, second line in terracotta
 y=1060  Subtitle        Inter 24px, inkSoft
 y=1200  Terracotta pill TC 40px, padding "32px 0", full content width
 ```
+
+**Name and Role come from `FACTS` only** (see "Facts — source of truth" above) — this is
+the exact spot a prior build hallucinated "Dickson Lee" from a speaker who only said
+"Dickson." If `FACTS.nameEn`/`FACTS.nameZh` is short (first name only, no surname), render
+it exactly that short — a shorter hero name is correct output, not a bug to "fix" by
+completing it.
 
 Spring stagger: name at age-14, role at age-24, question at age-36, sub at age-46, pill at age-56.
 
@@ -244,7 +290,7 @@ Pinned at `y=1848, h=64`. Shows channel name + tagline. Always visible, every fr
 
 ## ComplianceBar (Insurance/Financial content only)
 
-If the video contains financial advice, coverage amounts, or regulatory content: add a persistent compliance text bar, every frame from f0. Font Inter 11px, muted color, centered. Non-negotiable for regulated content.
+If the video contains financial advice, coverage amounts, or regulatory content: add a persistent compliance text bar, every frame from f0. Font Inter 11px, muted color, centered. Non-negotiable for regulated content. License numbers and company name come from `FACTS.licenseNo` / `FACTS.company` — never typed directly; if `FACTS.licenseNo` is empty, omit the license clause rather than inventing a placeholder number.
 
 ## Animation Vocabulary
 
@@ -282,13 +328,15 @@ Before designing overlays, scan the transcript for every hard data point. For ea
 ## Pre-Build Checklist
 
 Before writing any component code, confirm:
+- [ ] `src/generated/facts.ts` written from production-brief.md's FACTS table — this happens before any other component file
 - [ ] `scene-plan.md` exists with all frame numbers
 - [ ] `timeline.ts` has FPS, FOOTAGE_END, OUTRO_FROM, TOTAL_FRAMES, all CHAPTERS, all beats
 - [ ] `captions.json` is phrase-level (not word-level tokens)
 - [ ] Source video is CFR-encoded (`-fps_mode cfr -r [fps]`)
 - [ ] `theme.ts` uses TC + Inter with restricted font loading
 - [ ] **Data display analysis done** — every hard data point (number, date, %) has been assigned a graphic type (count-up, calendar, gauge, etc.) not just a text label
-- [ ] **Speaker card objectPosition calibrated** — QA still taken at first workflow-mode frame, face at 20–40% from card top with body visible below. objPos value documented in SpeakerCard.tsx comment.
+- [ ] **Speaker card objectPosition calibrated** — QA stills taken at the first frame of each mode used (Dominant always; Workflow only if a section uses it), face at 20–40% from card top with body visible below. objPos value(s) documented in SpeakerCard.tsx comment.
+- [ ] **Ratio/fit-mode documented** per the ratio/crop policy — cover+objPos or contain+letterbox, based on source ratio vs. 0.565
 - [ ] **QR code PNG exists** in `public/qr.png` and rendered as `<Img src={staticFile("qr.png")} />` in the contact section (not a text placeholder)
 
 ## Pre-Render QA Checklist (run BEFORE every render — stills only)
@@ -296,11 +344,13 @@ Before writing any component code, confirm:
 Run stills at: intro beat, first data display frame, section midpoints, contact section, outro fully-loaded frame.
 
 For each still verify:
-- [ ] Card bottom ≤ 1800px in every section (BrandBar at y=1848)
+- [ ] Card bottom ≤ 1800px in every section (Dominant mode = 1800, Workflow pip = 1731; BrandBar at y=1848)
 - [ ] Captions at `bottom: 90` throughout — no per-section overrides
-- [ ] Content fills ≥ 80% of available zone at section midpoint
-- [ ] No content in ChapterNav zone (y=0–88)
+- [ ] Content fills ≥ 80% of available zone at section midpoint (now measured against the much larger zone freed up by the corner-pip Workflow mode, not the old 768px strip)
+- [ ] No content in ChapterNav zone (y=0–88) or overlapping the Workflow pip's footprint (x=740–1040, y=1200–1731) when that mode is active
 - [ ] **Face + upper body visible in speaker card** — face at 20–40% from card top, chest/shoulders in lower portion. If head-only → recalibrate objPos before proceeding.
+- [ ] **No plain black/empty letterbox bar** — if a source triggered contain-fit (ratio/crop policy), verify the styled blurred-footage fill actually renders
 - [ ] **All data points are graphics** — no number/date/percentage shown as a plain text pill. Count-ups, gauges, calendars required.
 - [ ] **Font sizes** — data values ≥ 36px (52px preferred), body text ≥ 20px, pill/CTA text ≥ 26px. Anything visually tiny at 0.5 scale = blocker.
 - [ ] **QR code is an actual image**, not a text card
+- [ ] **No hardcoded name/title/company/number literals in any .tsx** — grep for the values in `facts.ts` vs. literal strings in components; every on-screen fact traces back to a `FACTS.*` import

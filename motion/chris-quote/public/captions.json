@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Jason Pargin says,",
+    "startMs": 79,
+    "endMs": 1439,
+    "confidence": -0.35922042885795236,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "\"Accept that all of your heroes are full of s**t.",
+    "startMs": 1699,
+    "endMs": 3539,
+    "confidence": -0.03331825733184814,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Your heroes aren't gods,",
+    "startMs": 4000,
+    "endMs": 4920,
+    "confidence": -0.03069214578717947,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "they're just regular people who got particularly good",
+    "startMs": 5000,
+    "endMs": 7179,
+    "confidence": -0.002868943614885211,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "at one thing by sacrificing literally everything else.\"",
+    "startMs": 7199,
+    "endMs": 9979,
+    "confidence": -0.019156560418196023,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "That's the price that you pay for success, and most people wouldn't pay it.",
+    "startMs": 10039,
+    "endMs": 13199,
+    "confidence": -0.00533976669733723,
+    "lowConfidenceWords": []
+  }
+]

@@ -688,6 +688,58 @@ A variant of `footage-in-frame` where the floating card uses a **consistent warm
 
 ---
 
+### HONG KONG / XIAOHONGSHU
+
+Sourced from 3 downloaded HK insurance-creator references (`style_refs/xhs/`, stills in `style_refs/frames/xhs{1,2,3}/`) plus one tangential AI-workflow video (`xhs4`, not a style reference — kept for completeness). All 3 style references are native 720×1080 (9:16) vertical video, medium-length (3–7 min), shot indoors with natural window light, chest-up framing.
+
+**These are à la carte reference techniques, like every other entry in this section — not the enforced default style.** A full imitation of these references (dropping the floating card, karaoke captions, and ChapterNav) was tried in `compose-director.md` and reverted: the brand's card-based, cream/terracotta identity stays the baseline. What DID carry over from this investigation into `compose-director.md`'s Dominant/Workflow SpeakerCard modes: using the near-full-bleed card as the default for most of the runtime (not just an opening beat), repositioning the shrink state as a ratio-matched corner pip instead of a differently-shaped card (avoids the crop that motivated `objectFit:"cover"` everywhere), and bumping caption size for platform-appropriate prominence. The techniques below remain documented for selective reuse — e.g. `pip-plus-full-graphic`'s dark dot-grid background could suit a specific dramatic section without adopting it as the whole build's default.
+
+#### Technique: `true-full-bleed-facecam`
+**Source:** all 3 references (`咸鱼不闲`, `Laney斑斓姐-港岛保典`, `崔璀优势星球`)
+
+The speaker fills the **entire** 9:16 frame edge-to-edge for most of the runtime — no floating card, no rounded corners, no border, no drop shadow. This is the single biggest departure from the pipeline's prior "xiaojin-editorial" convention (which never lets the speaker go full-bleed). Chest-up to shoulders framing, subject roughly centered, natural indoor light (window light or warm lamp light), casual-but-tidy wardrobe (solid-color tops, minimal patterns).
+
+- No card chrome of any kind during talking segments — the video **is** the background.
+- Framing stays fairly tight and consistent shot-to-shot (not much camera movement) — feels like a static tripod selfie setup, not a produced multi-camera shoot.
+- **When to use:** Tried as the pipeline default and reverted — the brand's floating card stays. Consider this only for a one-off build explicitly requesting a fully native/no-brand-chrome look.
+
+#### Technique: `plain-burned-caption`
+**Source:** all 3 references
+
+Captions are **plain bold white text with no background pill at all** — just the text itself (a thin dark drop-shadow/outline for legibility over bright backgrounds, not a solid box). Positioned in the lower-middle third of frame, not glued to the very bottom edge like a broadcast-style safe-caption bar. Sentence/phrase-level display, not word-by-word.
+
+- Occasionally **bilingual**: Chinese line first (bold, larger), English translation directly below in a smaller, lighter weight (seen in `Laney斑斓姐-港岛保典` — e.g. "那可能会 / Then it might", "针对分红部分 / be taxed on the dividend portion"). This pairs naturally with the pipeline's existing bilingual card convention (ZH primary + EN small subtitle), just applied to burned captions instead of card labels.
+- No karaoke color-sweep — captions just appear/disappear per phrase, no per-character reveal animation.
+- **When to use:** New HK-market caption default. Simpler and less "produced" than the karaoke-sweep captions, which matches the native/authentic feel of the reference content — use bilingual lines specifically for content likely to have a mixed-language or overseas-facing audience (e.g. HK insurance content aimed partly at mainland clients).
+
+#### Technique: `persistent-topic-headline`
+**Source:** `咸鱼不闲`, `Laney斑斓姐-港岛保典`
+
+A bold, styled headline (gold/yellow fill, sometimes with a subtle glow or shimmer) pinned near the top of frame, that **persists across cuts for an entire topical section** — it stays on screen through both talking-head shots and B-roll cutaways within that section, not just a one-time title card. Functions like a "what this section is about" label, distinct from the pipeline's existing `ChapterNav` (which is a persistent list bar showing all chapters, not a single big styled headline for the current one).
+
+- Font: bold serif/display face, noticeably heavier and larger than body captions.
+- Color: gold/amber (`Laney`) or gold-on-black-glow (`咸鱼不闲`), not the pipeline's terracotta.
+- Sits above the speaker, doesn't overlap the face even in full-bleed framing.
+- **When to use:** Sections built around a specific claim/question the whole segment is answering (e.g. "香港保单藏得住吗" / "3大真相") — pairs well with the existing `Data Display Analysis` numbers/facts already flagged for graphic treatment.
+
+#### Technique: `pip-plus-full-graphic`
+**Source:** `咸鱼不闲`
+
+When the content needs a data diagram or flow explanation, the speaker shrinks to a **small rounded-corner pip** (roughly 1/4–1/3 frame width) while the **rest of the canvas becomes the graphic** — a dark (near-black) background with a subtle dot-grid texture (matches the pipeline's already-documented `grid-texture-bg` technique), bold white/gold text and red up/down arrows showing cause-effect relationships (e.g. "全球化配置比例越高 ↑ 长期回报潜力越大 ↓ 波动也会更大").
+
+- Pip position varies (bottom-center or bottom-left observed) — not fixed to one corner; place wherever keeps it clear of the current caption and headline.
+- Background for this mode is dark/dot-grid, not the pipeline's cream — a deliberate contrast from full-bleed sections to signal "now explaining," not just a smaller video window.
+- **When to use:** The corner-pip-for-framework-explanations idea carried over into compose-director.md's Workflow mode, but adapted rather than copied — the pip keeps our card border/shadow, and the freed-up canvas stays on the brand's cream background with InfoCards/StepCards, not a dark dot-grid. Use the dark/dot-grid treatment as documented here only for a section that specifically wants that dramatic, native-platform contrast.
+
+#### Technique: `full-replace-broll`
+**Source:** `Laney斑斓姐-港岛保典` (HK street/bank signage), `崔璀优势星球` (archival Marilyn Monroe clip in a bordered inset)
+
+Some cutaways replace the speaker entirely rather than shrinking to a pip — the full frame becomes B-roll footage (with the persistent topic headline and captions still overlaid on top). The archival-clip case is already covered by the pipeline's existing `footage-in-frame`/`pillarbox-archive-look` techniques — reuse those directly rather than inventing a new one.
+
+- **When to use:** Straight cutaway footage (street scenes, location shots) that doesn't need a speaker visible at all — different from `pip-plus-full-graphic`, which keeps the speaker visible in miniature specifically because the graphic content relates to something the speaker is actively explaining.
+
+---
+
 ## Quick Reference
 
 | Goal | Command / Prompt |

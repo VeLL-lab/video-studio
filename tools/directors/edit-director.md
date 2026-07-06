@@ -136,6 +136,19 @@ print(f"Wrote {len(phrases)} phrases")
 
 Target: 20-35 phrases for a 35-45s video. If you get 100+ entries, the gap threshold is too small.
 
+### Step 3b — Confidence flagging (catches mid-speech ASR errors)
+
+Each phrase's `confidence` field is the minimum per-word `logprob` Scribe returned for
+that phrase (not hardcoded null), and a `lowConfidenceWords` list names the specific
+word(s) below a threshold (default -0.5 — see `CONFIDENCE_FLAG_THRESHOLD` in
+`edit_director.py`). This exists to catch homophone substitution errors that occur
+mid-speech — e.g. a confirmed defect where Cantonese ASR wrote 道师 instead of 導師
+(導/道 are both "dou6") — which the boundary-hallucination guard above does NOT cover
+(that guard is scoped to garbage words appearing in silence at clip edges, a different
+failure mode). Any flagged word must be verified against the audio before it's trusted
+in a caption or an on-screen graphic — this is a review aid, not an auto-correction;
+qa-director's Factual/textual accuracy criterion gates on unresolved flags.
+
 ## Step 4 — Timestamp remapping (if multi-segment concat)
 
 If the clean cut removes internal gaps, spoken timestamps from the raw do NOT align to the clean source. For each removed gap, compute the cumulative shift and subtract from all subsequent timestamps:
@@ -161,7 +174,7 @@ ffmpeg -i public/source.mp4 -af "volume=6dB" public/source.mp4
 ## Output
 
 - `public/source.mp4` — CFR-encoded, clean, correct volume
-- `public/captions.json` — phrase-level, 20-35 entries
+- `public/captions.json` — phrase-level, 20-35 entries, each with `confidence` (min word logprob) and `lowConfidenceWords` (see Step 3b) for downstream QA
 - `scripts/cut_source.py` — reproducible (if re-cut is needed)
 - Production brief update: add clean duration + FPS confirmed
 

@@ -202,6 +202,18 @@ BOUNDARY_HALLUCINATION_TERMS = [
 
 BOUNDARY_SEARCH_CHARS = 6  # search within the first/last N chars, not a strict prefix
 
+# Mid-transcript confidence flag: Scribe returns a per-word `logprob`. Sampled real
+# transcripts show common words around -0.01 to -0.33 and a confirmed transcription
+# error at -2.21 — -0.5 is a starting heuristic that catches the outlier without
+# flooding every phrase; tune per project if a take comes back all-flagged or
+# never-flagged. This is a REVIEW AID, not proof of error: at clip BOUNDARIES
+# specifically, real words have been observed with equally low scores (that's why
+# BOUNDARY_HALLUCINATION_TERMS above uses a substring blocklist instead of logprob).
+# Mid-transcript, this is the closest signal available to a homophone substitution
+# error (e.g. Cantonese 導/道, both "dou6") — flag it for verification against audio,
+# don't auto-trust or auto-reject.
+CONFIDENCE_FLAG_THRESHOLD = -0.5
+
 
 def _strip_boundary_hallucination(text: str, from_start: bool) -> str:
     window = text[:BOUNDARY_SEARCH_CHARS] if from_start else text[-BOUNDARY_SEARCH_CHARS:]
@@ -223,12 +235,19 @@ def pack_phrases(transcript_json: dict) -> list[dict]:
     current = {"text": "", "startMs": 0, "endMs": 0, "words": [], "last_punct_idx": -1}
 
     def flush():
+        logprobs = [w["logprob"] for w in current["words"] if w.get("logprob") is not None]
+        low_confidence_words = [
+            {"text": w["text"], "logprob": w["logprob"]}
+            for w in current["words"]
+            if w.get("logprob") is not None and w["logprob"] < CONFIDENCE_FLAG_THRESHOLD
+        ]
         phrases.append({
             "text": current["text"].strip(),
             "startMs": current["startMs"],
             "endMs": current["endMs"],
             "timestampMs": current["startMs"],
-            "confidence": None,
+            "confidence": min(logprobs) if logprobs else None,
+            "lowConfidenceWords": low_confidence_words,
         })
 
     for word in transcript_json.get("words", []):

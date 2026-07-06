@@ -44,6 +44,30 @@
     <label>Notes (optional — anything specific you want included)</label>
     <textarea name="notes" rows="3"></textarea>
 
+    <label style="margin-top:28px; padding-top:16px; border-top:1.5px solid rgba(42,38,32,0.08);">Fact sheet — source of truth for on-screen text</label>
+    <p style="font-size:13px; color:#7A7060; margin:4px 0 0;">Leave any field blank if unknown. The pipeline will show exactly what's spoken in the audio — it will never guess or complete a name, title, or number that isn't given here.</p>
+
+    <label>Speaker name (English)</label>
+    <input type="text" name="fact_name_en" placeholder="e.g. Dickson — leave blank to use only what's spoken" />
+
+    <label>Speaker name (Chinese)</label>
+    <input type="text" name="fact_name_zh" />
+
+    <label>Title / role (English)</label>
+    <input type="text" name="fact_title_en" />
+
+    <label>Title / role (Chinese)</label>
+    <input type="text" name="fact_title_zh" />
+
+    <label>Company / brand</label>
+    <input type="text" name="fact_company" />
+
+    <label>License / credential number</label>
+    <input type="text" name="fact_license_no" />
+
+    <label>Contact to display (phone / WhatsApp / email)</label>
+    <input type="text" name="fact_contact" />
+
     <button type="submit" id="submitBtn">Start</button>
   </form>
 
