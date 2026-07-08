@@ -1,0 +1,12 @@
+[submodule "tools/video-use"]
+	path = tools/video-use
+	url = https://github.com/browser-use/video-use
+[submodule "tools/hyperframes-student-kit"]
+	path = tools/hyperframes-student-kit
+	url = https://github.com/nateherkai/hyperframes-student-kit
+[submodule "tools/hyperframes"]
+	path = tools/hyperframes
+	url = https://github.com/heygen-com/hyperframes
+[submodule "tools/remotion"]
+	path = tools/remotion
+	url = https://github.com/remotion-dev/remotion.git
