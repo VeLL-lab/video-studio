@@ -52,15 +52,54 @@ For every data point and key phrase from the research brief, find the spoken-wor
 
 **Critical rule: pull the overlay start 50 frames BEFORE the keyword frame**, so the card lands visually on the beat rather than lagging behind. This was the most common QA failure in previous builds.
 
+**Second critical rule, added after a confirmed production bug (`motion/mrbeast-clip`):
+a beat's reveal must never precede the end of the PREVIOUS beat's own spoken phrase.**
+The flat "-50 frames" rule assumes pauses between data points — true for spaced-out
+delivery (iman-watches, the renewal builds), false for rapid back-to-back enumeration
+("idea to upload... development... filming... editing... total" spoken almost
+continuously). Applying -50 blindly there made a later stage's number pop in while the
+speaker was still mid-sentence on the *previous* stage — in one case, a stage's card
+appeared before the prior stage's own keyword had even been spoken yet. Compute each
+beat as:
+
+```
+reveal_frame = max(keyword_frame - 50, previous_beat_phrase_end_frame + ~8-10f buffer)
+```
+
+where `previous_beat_phrase_end_frame` is the END timestamp of whatever the *prior* data
+point's own phrase was (not just its keyword start) — pull the full phrase's word-level
+end time from the transcript, not just the anchor word. When beats are spaced out (a
+clear pause after the prior phrase), this floor won't bind and the beat still gets the
+full 50-frame lead. When beats are packed tight, the floor takes over and the lead
+shrinks — sometimes to near-zero — which is correct: better a beat that lands right on
+its own word than one that visibly outruns the sentence before it.
+
 ```
 BEAT SCHEDULE
 ─────────────────────────────────────────────────────────
-[keyword]       spoken at frame [N]    overlay starts at [N-50]
-[keyword]       spoken at frame [N]    overlay starts at [N-50]
+[keyword]       spoken at frame [N]    overlay starts at max(N-50, prev_phrase_end+8)
+[keyword]       spoken at frame [N]    overlay starts at max(N-50, prev_phrase_end+8)
 ...
 ```
 
 For the beat frame: use `transcript.words.find(w => w.word includes "[keyword]").start × fps`.
+For `prev_phrase_end_frame`: use the END of the previous beat's own *clause*
+(comma/period-delimited — scan forward from its keyword to the next punctuation-
+terminated word), not just its keyword's own end and NOT the enclosing caption's end.
+The caption is wrong when several beats share one long caption (e.g. "the yen, the
+rupee, the dollar," is one caption but three separate clause-level beats) — flooring
+all three by the caption's end collapses them onto the same frame instead of staggering
+them.
+
+**Use `tools/transcript-tools/transcript_helper.py beats` instead of computing this by
+hand.** Give it an ordered list of `{name, keyword}` beats and it applies the
+`-50 floored by previous clause-end +10` rule automatically, including the clause-vs-
+caption distinction above. Validated against a real build (motion/robert-raw): matched
+every hand-computed frame exactly, except for beats that start a NEW cluster in the same
+screen position as a previous one — that needs a scene-plan decision (the cluster
+handoff frame), not just transcript timing, so pass it explicitly via `"min_frame"` (see
+the tool's README). This is the one thing the transcript alone can't tell you; the rest
+of the arithmetic it gets right.
 
 ### Step 3b — Pacing schedule (fast-cut, platform-appropriate)
 
@@ -132,7 +171,12 @@ This file becomes the source of truth for `src/generated/timeline.ts`.
 ## Rules
 
 - **Never estimate frame numbers** — always derive from transcript timestamps
-- **Always pull overlays 50 frames early** — tested and confirmed across dajaai-walking and renewal builds
+- **Pull overlays 50 frames early, bounded by a floor** — tested and confirmed across
+  dajaai-walking and renewal builds for spaced-out delivery; but for rapid back-to-back
+  enumeration (multiple data points spoken almost continuously, e.g. a numbered process
+  breakdown) the -50 offset must be floored at `previous_beat_phrase_end + ~8-10f`, or a
+  later beat visibly outruns the sentence describing the one before it (confirmed bug,
+  `motion/mrbeast-clip`) — see Step 3 above for the exact formula
 - **CTA section must include a terracotta pill** — question text alone leaves 400-500px empty
 - **Outro is always cream background** — no frozen video, no dark overlay
 - **ComplianceBar (if regulatory content)** — must be persistent every frame from f0

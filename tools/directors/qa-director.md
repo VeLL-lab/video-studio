@@ -49,6 +49,20 @@ Run before ANY render (draft or final). This is the gatekeeper stage — if any 
     (outgoing content fully gone, card already moving/moved) — never a still where
     both are true at once.
 
+□ Workflow pip clears the caption zone, even at 2 lines — check the math, not just luck
+  - Caption bottom is fixed (`bottom: 90`), i.e. its bottom edge sits at CANVAS_H-90.
+    A 2-line caption at fontSize 48/lineHeight 1.4 with 10px pill padding top+bottom is
+    ~154px tall, so its TOP edge sits at (CANVAS_H-90-154) ≈ 1676 on a 1920-tall canvas.
+  - The canonical Workflow pip (x=740,y=1200,w=300,h=531, bottom=1731) OVERLAPS that —
+    confirmed production bug (`motion/mrbeast-clip`): a real 2-line caption's pill
+    visibly clipped the bottom-left corner of the pip's white border. This wasn't
+    caught in earlier builds only because their Workflow-window captions happened to
+    fit on one line — the canonical position is not safe by construction.
+  - Fix per project: nudge the pip's `y` up so bottom ≤ ~1651 (2-line-safe with a 20px
+    buffer) — keep w/h unchanged so the 0.565 ratio (matching Dominant mode) is
+    preserved, only reposition. Don't assume the canonical y=1200 is safe; check
+    the actual captions active during the Workflow window and compute clearance.
+
 □ Fit-mode documented per mode, per source
   - Each SpeakerCard instance's comment states cover+objPos or contain+letterbox,
     matching the ±12% ratio-tolerance rule in compose-director.md
@@ -83,8 +97,16 @@ Run before ANY render (draft or final). This is the gatekeeper stage — if any 
     Sanity check: does captions.json's last phrase's endMs land within ~500ms of the
     video's actual duration, and does the last phrase's text plausibly match what the
     speaker would say to close the video (not a stray 1-3 character fragment)? If the
-    last phrase looks truncated or nonsensical, flag it — this is a transcription
-    defect, not something compose-director can fix by rewording.
+    last phrase looks truncated or nonsensical, flag it — this is not something
+    compose-director can fix by rewording. Two distinct root causes confirmed so far,
+    check both: (1) a genuine Scribe transcription defect, or (2) an edit-director
+    cutting bug — `-ss`/`-to` both after `-i` combined with `afade=t=out` can silently
+    zero out audio past a certain point in the clean cut while video keeps playing fine
+    (confirmed on `motion/mrbeast-clip` — only 6s of a 22s clip came back transcribed).
+    Rule out (2) first with `ffmpeg -i public/source.mp4 -af silencedetect=noise=-30dB:d=0.3
+    -f null -` on the actual clean-cut file — if it reports a long silence span, the cut
+    is broken, not the transcription; re-cut with `-ss` before `-i` and `-t` (duration)
+    instead of `-to`, then re-transcribe.
 ```
 
 ## Pre-Render Checklist — Factual Accuracy (score 0 on criterion 7 if any fail)
@@ -112,13 +134,24 @@ Run before ANY render (draft or final). This is the gatekeeper stage — if any 
 
 ## QA Stills Protocol
 
-Take one still at each of these frames before rendering:
+Take one still at each of these frames before rendering. **Use the batch script, not
+individual CLI calls** — `npx remotion still` pays a full Node+webpack+Chrome cold start
+per invocation; `tools/batch-stills/batch-stills.mjs` bundles once and launches Chrome
+once for the whole batch. Benchmarked 6.7x faster on a real 14-frame QA pass (80s → 12s),
+verified pixel-correct (see `tools/batch-stills/README.md`). Copy it into the project's
+`scripts/` folder once per project (needs to resolve `@remotion/*` against that
+project's own `node_modules`):
 
 ```bash
-# From motion/<project>/
-npx remotion still src/index.ts <CompId> out/qa_f[N].png --frame=[N] --scale=0.5
-# ALWAYS run sequentially — parallel stills cause webpack cache race on Windows
+# From motion/<project>/ — one call for the whole QA pass, not one per frame
+node scripts/batch-stills.mjs <CompId> out/qa 10,95,600,842,858,... 0.5
 ```
+
+Fall back to individual `npx remotion still ... --frame=N --scale=0.5` calls only for a
+single one-off still (e.g. a quick crop-calibration check) where the batch script's
+setup cost isn't worth it. The old "always sequential, parallel causes a webpack cache
+race" caution still applies to the CLI form — the batch script sidesteps it entirely by
+never spawning more than one bundle/browser in the first place.
 
 | Frame | What to check |
 |---|---|
@@ -153,7 +186,13 @@ Score each out of 100. Minimum passing score: **70 on every criterion**.
    - No collision with card content
 
 3. CARDS/OVERLAYS (70+)
-   - Beat-anchored (50 frames before keyword)
+   - Beat-anchored (50 frames before keyword, floored at the previous beat's own
+     phrase-end + ~8-10f — a later beat must never reveal before the prior one's
+     sentence has finished, even if that means less than 50f of lead. Confirmed bug,
+     `motion/mrbeast-clip`: a rapid 5-stage enumeration had a flat -50 pop a later
+     stage's number in mid-sentence on the stage before it. Check every beat's
+     `start` against BOTH its own keyword's start AND the previous beat's phrase
+     end — score 0 if any beat violates the floor.)
    - Emoji ≥ 44px, text ≥ 20px on chips
    - Step cards ≥ 165px height, icon ≥ 50px, title ≥ 34px
    - Info card clusters have spring stagger (not simultaneous)

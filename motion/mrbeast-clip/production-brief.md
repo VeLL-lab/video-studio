@@ -112,6 +112,31 @@ per the mandatory rule (spoken figure -> count-up/gauge/timeline, never a text-o
 Not used — the timeline and budget graphics fill the content zone; b-roll would be
 filler for its own sake here too (same reasoning as the prior two builds).
 
+## Edit-director confirmation
+
+- Real filler removal this time (unlike chris-quote/iman-watches): cut "like," + false-start
+  "th-" (4.18-4.74s raw), "like" (10.42-10.56s), "uh," (11.66-11.70s), "like" (16.60-16.86s).
+  5 keep segments, ~2s removed total (24.20s raw -> 22.18s clean, ~92% kept — modest trim,
+  matches how clean this producer-level take already was).
+- **Real bug found and fixed**: `-ss`/`-to` both placed after `-i`, combined with an
+  `afade=t=out` filter, silently zeroed all audio past the fade-out point in 3 of 5
+  segments (video kept playing fine — only audio died). First transcription pass came
+  back with only 6s of a 22s clip transcribed, the rest silently dropped — caught by
+  exactly the qa-director "caption completeness vs. video duration" check that exists for
+  this failure mode. Root-caused via `ffmpeg -af silencedetect`, fixed by seeking with
+  `-ss` *before* `-i` and `-t` (duration) instead of `-to` (end time). Documented as a new
+  CLAUDE-v2.md gotcha (see `scripts/cut_source.py` comment).
+- Final: `public/source.mp4`, 720×1280, 30fps, 665 frames, 22.179s, verified silence-free
+  end to end.
+- Source ratio 720/1280 = 0.5625 → within band → cover-fit + objectPosition calibration
+  (same as chris-quote, near-native match).
+- Audio: loudnorm I=-12 (louder target than the other two builds, since raw was quieter at
+  -25.8dB before boosting) → -21.8dB mean / -1.6dB max. Still under target but safe from
+  clipping.
+- Captions: 10 phrase-level entries. 3 phrases flagged low-confidence ("work", "or", "they",
+  "now") — all checked against context, all fit naturally, no homophone-substitution risk.
+  Resolved, not defects.
+
 ## Chapter names (3 — under the 4-chapter cap)
 
 ```

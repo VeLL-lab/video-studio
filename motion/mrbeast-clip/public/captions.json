@@ -1,0 +1,79 @@
+[
+  {
+    "text": "We work on videos probably three or four months in advance,",
+    "startMs": 439,
+    "endMs": 2799,
+    "confidence": -1.4069323539733887,
+    "lowConfidenceWords": [
+      "work",
+      "or"
+    ]
+  },
+  {
+    "text": "but before that they stay in ideation where we",
+    "startMs": 3179,
+    "endMs": 5059,
+    "confidence": -1.9297502040863037,
+    "lowConfidenceWords": [
+      "they"
+    ]
+  },
+  {
+    "text": "brainstorm what they are for a month or two.",
+    "startMs": 5079,
+    "endMs": 6839,
+    "confidence": -0.0357823483645916,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "So from start to when they get uploaded it's",
+    "startMs": 7259,
+    "endMs": 9180,
+    "confidence": -0.2519865930080414,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "probably one to two months coming up with the idea,",
+    "startMs": 9199,
+    "endMs": 10719,
+    "confidence": -0.32669126987457275,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "three to four months working on the idea,",
+    "startMs": 11239,
+    "endMs": 13019,
+    "confidence": -0.00526636466383934,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "and then a couple weeks filming, and then three weeks editing.",
+    "startMs": 13079,
+    "endMs": 15579,
+    "confidence": -0.08903717249631882,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "So probably five months from start to finish.",
+    "startMs": 15719,
+    "endMs": 18039,
+    "confidence": -0.014392964541912079,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Two years ago we were spending 100 grand a",
+    "startMs": 18260,
+    "endMs": 19619,
+    "confidence": -0.05491243302822113,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "video now we're spending probably 1.5 million a video.",
+    "startMs": 19659,
+    "endMs": 22000,
+    "confidence": -1.8071634769439697,
+    "lowConfidenceWords": [
+      "now"
+    ]
+  }
+]

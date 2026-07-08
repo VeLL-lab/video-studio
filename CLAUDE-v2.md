@@ -136,6 +136,7 @@ Run this before triggering ANY render (draft or final). Failure on any item scor
 □ Chips/bubbles/icons are large enough to fill their zone — emoji ≥ 44px, label ≥ 20px for pipeline chips; anything smaller creates empty whitespace and reads as "empty section"
 □ CTA and outro sections: content must span at least 60% of the available zone vertically — add a terracotta pill or secondary CTA if the question text alone leaves > 400px empty below it
 □ Every beat's entrance frame is within ~8 frames of the caption phrase/word it illustrates (check the beat's `start` in timeline.ts against captions.json's `startMs * fps`) — a few frames of lead-in is fine, lagging the words is not
+□ A beat never reveals before the PREVIOUS beat's own spoken phrase has ended — the standard "pull 50 frames early" offset must be floored at `previous_beat_phrase_end_frame + ~8-10f`. Assuming a flat -50 works everywhere breaks on rapid back-to-back enumeration (multiple data points spoken almost continuously, no pause between them): confirmed bug (`motion/mrbeast-clip`) where a 5-stage timeline's later stages popped in while the speaker was still mid-sentence on the stage before. Check every beat against both its own keyword AND the prior beat's phrase-end timestamp, not just its own.
 □ No two beats occupying the *same screen position* overlap — a new beat's entrance frame is not earlier than the previous occupant's `end` + its exit-fade duration (check consecutive beats sharing a position in timeline.ts). Beats in genuinely different positions (e.g. two intro chips on opposite edges) are exempt. **This rule also governs a content cluster vs. the SpeakerCard's own mode-transition schedule**: if SPEAKER_MODE_SCHEDULE has a transition completing at frame N (running N-20 to N), any cluster occupying that same screen region must have its `end` at or before N-20 — not the chapter boundary the cluster happens to share — so it is fully gone (opacity 0) before the card starts moving through/into that space. General principle: when animation/element B is about to appear (or the card is about to move somewhere), animation/element A occupying that space must have *already* finished disappearing, not be fading out concurrently. Confirmed production bug: an InfoCard's `end` was set to the chapter frame instead of the shrink-start frame, so it was still visible mid-fade while the SpeakerCard was already shrinking into the same position, visibly covering the shrinking face-cam.
 □ No content-zone gap while the card is shrunk (Workflow mode) exceeds ~60 frames (2s) with nothing scheduled — either grow the card back to Intro size to fill that stretch (e.g. across a compliance-disclaimer sentence with no dedicated graphic) or restructure the shrink windows so they only span continuous graphic coverage
 ```
@@ -152,7 +153,7 @@ Score the current composition out of 100 on each of these:
 3. Cards / overlays — relevance to spoken content, placement, animation quality
 4. Reference match — how closely the style matches the provided reference screenshots
 5. Overall visual cohesion — does it feel like one polished piece?
-6. Beat-to-caption sync — does every graphic's entrance land within ~8 frames of the caption phrase/word it illustrates (cross-check the beat's `start` in timeline.ts against captions.json's `startMs * fps`)? A beat popping in visibly before its words works as a small lead-in; a beat lagging the words it's supposed to illustrate does not. Score 0 if any beat lags its caption by more than ~10 frames, or list the specific beats that are early/late.
+6. Beat-to-caption sync — does every graphic's entrance land within ~8 frames of the caption phrase/word it illustrates (cross-check the beat's `start` in timeline.ts against captions.json's `startMs * fps`)? A beat popping in visibly before its words works as a small lead-in; a beat lagging the words it's supposed to illustrate does not. Score 0 if any beat lags its caption by more than ~10 frames, or list the specific beats that are early/late. Also score 0 if any beat reveals before the *previous* beat's own spoken phrase has finished — the "50 frames early" convention must be floored at `previous_beat_phrase_end + ~8-10f`; on rapid back-to-back enumeration this floor often binds and shrinks the lead well below 50f, which is correct (confirmed bug, `motion/mrbeast-clip`: a flat -50 popped a later stage's number in mid-sentence on the stage before it).
 7. Beat spacing — three failure modes, all score 0 if found:
    - **Overlapping beats in the same position**: a new beat's card/graphic appears before the previous occupant of that screen position has fully faded out (list the two beats and the overlapping frame range).
    - **Dead content-zone space**: the card is shrunk (Workflow mode) but no beat graphic is active for a stretch of more than ~60 frames — list the gap's frame range. Fix by growing the card back to Intro size for that stretch (see SpeakerCard schedule below) rather than leaving empty cream space.
@@ -183,6 +184,39 @@ Use the per-criterion breakdown (not the overall average) to decide what to fix 
 ### 10. Style reference policy — don't add unrelated references
 
 Do NOT pull in new external reference videos without explicit user request. The established `xiaojin-editorial` style is our channel template — the working reference is `motion/vell-renewal-reminder/`. New unrelated references introduce inconsistency rather than improvement. Style evolution happens through prompting and CLAUDE.md updates — not reference dumps.
+
+### 11. Speed tooling — use these three, benchmarked and verified 2026-07-06
+
+A 60s clip's full pipeline run (edit → research → scene → compose → QA → render) was
+timed at ~50 minutes, and the QA/scaffolding overhead — not the actual video encode —
+was the dominant cost. Three concrete, verified fixes:
+
+- **QA stills: `tools/batch-stills/batch-stills.mjs`, not individual `npx remotion
+  still` calls.** Each CLI invocation re-pays a full Node+webpack+Chrome cold start.
+  The batch script bundles once and launches Chrome once for the whole QA pass.
+  Benchmarked 80s → 12s on a real 14-frame QA pass (6.7x). Verified pixel-correct
+  (SSIM 0.965-0.989 across all 14 frames, diff shows only anti-aliasing edges, zero
+  layout/content difference) — see `tools/batch-stills/README.md`.
+- **Scaffolding a new project's `node_modules`: use `robocopy /E /MT:32`, not `cp -r`.**
+  Benchmarked on a real ~20,400-file `node_modules`: `cp -r` took 545s (9m5s); `robocopy
+  /E /MT:32` took 13.5s — a **40x** difference, verified identical file count after
+  (20,408 = 20,408). `cp -r` on Windows is single-threaded against tens of thousands of
+  small files; robocopy multi-threads the copy. **Always `rm -rf node_modules/.cache`
+  immediately after** regardless of copy method — it's a stale webpack bundle cache
+  keyed in a way that doesn't invalidate across projects and will silently serve a
+  DIFFERENT project's bundled video (confirmed production bug, motion/robert-raw).
+  Also check for and remove any accidental `node_modules/node_modules` nesting if a
+  copy was interrupted and resumed against an already-partially-populated destination
+  (`cp -r`/`robocopy` both nest instead of merge when the destination already exists as
+  a directory) — found and cleaned 756MB of exactly this in the same build.
+- **Beat-frame / keep-segment arithmetic: `tools/transcript-tools/transcript_helper.py`,
+  not by-hand.** `gaps` derives `KEEP_SEGMENTS` from word-level gap analysis (still needs
+  a human/agent read for genuine filler-word spans, which are a semantic judgment, not a
+  gap-timing one). `beats` computes `keyword_frame - 50` floored by the previous beat's
+  own clause-end + 10 automatically. Both validated against a real shipped build
+  (motion/robert-raw) — reproduced every hand-computed value exactly (`beats`: 8/8 once
+  the one cluster-boundary case got its `min_frame` override — see the tool's README for
+  why that one case needs an explicit input and the rest don't).
 
 ---
 
@@ -268,6 +302,18 @@ bottom edge. All measurements live in `src/theme.ts`.
 - **WhatsApp sizing:** crf 18 at 1080×1920 / 45s → 12.4 MB, under WhatsApp's ~16 MB inline
   limit. No separate compression pass needed at this length; crf 18 is the delivery master.
 - HK content is **Traditional Chinese** (Noto Sans TC), not Simplified.
+- **`-ss`/`-to` both placed after `-i`, combined with an `afade=t=out` filter, can silently
+  zero out ALL audio past the fade-out point** — video keeps playing fine, only audio dies,
+  and it produces no ffmpeg warning/error. Confirmed on a filler-removal cut
+  (`motion/mrbeast-clip`) where 3 of 5 concat segments came out completely silent from their
+  fade-out point onward; the bug was invisible until the transcription step came back with
+  only 6s of a 22s clip transcribed (caught by the "caption completeness vs. video duration"
+  QA check — this is exactly the failure mode that check exists for). Root-cause with
+  `ffmpeg -i seg.mp4 -af silencedetect=noise=-30dB:d=0.3 -f null -` on each individual
+  concat segment before assuming the source or the transcription API is at fault. **Fix:**
+  seek with `-ss <start>` *before* `-i`, and use `-t <duration>` instead of `-to <end>` for
+  the trim — this form does not reproduce the bug. Update `cut_source.py`'s per-segment
+  extraction to this pattern, not the `-i INPUT -ss -to` form shown in earlier examples.
 
 ---
 
@@ -286,3 +332,6 @@ bottom edge. All measurements live in `src/theme.ts`.
 | Clean-cut raw footage | edit keep-ranges in `scripts/cut_source.py`, then `python scripts/cut_source.py` |
 | Build caption/QR/compliance data | `python build_data.py` |
 | QA one beat (cheap) | `npx remotion still <Comp> out/f.png --frame=<N> --scale=0.5` |
+| **QA a full pass (fast — 6.7x)** | `node scripts/batch-stills.mjs <Comp> out/qa f1,f2,... 0.5` (copy `tools/batch-stills/batch-stills.mjs` into the project first) |
+| **Scaffold node_modules (fast — 40x)** | `robocopy <src>/node_modules <dst>/node_modules /E /MT:32` then `rm -rf <dst>/node_modules/.cache` — never `cp -r` |
+| **Compute KEEP_SEGMENTS/BEATS (automated)** | `python tools/transcript-tools/transcript_helper.py gaps\|beats ...` — see `tools/transcript-tools/README.md` |

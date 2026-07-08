@@ -34,6 +34,15 @@ a fade-in (Step 2 of `cut_source.py`'s 15ms fade). Snap the first segment's star
 first word's own timestamp (+ ~50ms padding), never earlier. Same at the tail — no
 trailing dead air past the last word (+ ~80ms padding).
 
+**Use `tools/transcript-tools/transcript_helper.py gaps` instead of doing this
+arithmetic by hand.** Given the raw word-level transcript JSON, it flags every gap over
+a threshold, applies the lead/trail padding rules above automatically, and prints a
+ready-to-paste `KEEP_SEGMENTS` list plus an estimated time-saved figure. Validated
+against a real build (motion/robert-raw) — reproduced the hand-computed segments
+exactly except for genuine filler-word spans (e.g. "um, uh,"), which still need a human/
+agent read of the surrounding text to identify — the tool isn't meant to auto-detect
+filler, only to remove the tedious gap-threshold math. See its README for usage.
+
 Write `scripts/cut_source.py`:
 ```python
 import subprocess, os
@@ -49,11 +58,16 @@ KEEP_SEGMENTS = [
 ]
 
 # Build concat list with 15ms audio fades
+# -ss BEFORE -i (input seek) + -t (duration) — NOT -ss/-to both after -i. That form,
+# combined with afade=t=out, silently zeroes all audio past the fade-out point (video
+# keeps playing fine, only audio dies, no ffmpeg warning). Confirmed production bug —
+# see CLAUDE-v2.md's ffmpeg gotchas.
 segments = []
 for i, (start, end) in enumerate(KEEP_SEGMENTS):
     seg = f"/tmp/seg{i}.mp4"
-    subprocess.run(["ffmpeg","-y","-i",INPUT,"-ss",str(start),"-to",str(end),
-        "-af","afade=t=in:st=0:d=0.015,afade=t=out:st={:.3f}:d=0.015".format(end-start-0.015),
+    duration = end - start
+    subprocess.run(["ffmpeg","-y","-ss",str(start),"-i",INPUT,"-t",str(duration),
+        "-af","afade=t=in:st=0:d=0.015,afade=t=out:st={:.3f}:d=0.015".format(duration-0.015),
         seg], check=True)
     segments.append(seg)
 

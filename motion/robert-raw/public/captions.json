@@ -1,0 +1,153 @@
+[
+  {
+    "text": "Now my, my advice to young Indians is this is the best investment in the world today.",
+    "startMs": 59,
+    "endMs": 4239,
+    "confidence": -0.676,
+    "lowConfidenceWords": [
+      "my,"
+    ]
+  },
+  {
+    "text": "It's called silver.",
+    "startMs": 4699,
+    "endMs": 5739,
+    "confidence": -0.004,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Okay.",
+    "startMs": 6259,
+    "endMs": 6499,
+    "confidence": -0.001,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "And the reason I say that is because, um, I study history a lot.",
+    "startMs": 6980,
+    "endMs": 10719,
+    "confidence": -0.209,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "This here is fake money.",
+    "startMs": 11179,
+    "endMs": 12399,
+    "confidence": -0.007,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "I would never work for this stuff",
+    "startMs": 12880,
+    "endMs": 14199,
+    "confidence": -0.113,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "'cause it's good as toilet paper.",
+    "startMs": 14920,
+    "endMs": 15879,
+    "confidence": -0.577,
+    "lowConfidenceWords": [
+      "good"
+    ]
+  },
+  {
+    "text": "So the biggest investment today is this. This is 35 US.",
+    "startMs": 16420,
+    "endMs": 20119,
+    "confidence": -0.02,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Hmm. And I think everybody in the world can afford this today. Hmm. And I tell people every day, \"You should buy this.\"",
+    "startMs": 20539,
+    "endMs": 27260,
+    "confidence": -0.059,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "\"No, I'll save this.\"",
+    "startMs": 27699,
+    "endMs": 28959,
+    "confidence": -0.028,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "You see, they don't know the difference between this is fake money,",
+    "startMs": 29439,
+    "endMs": 31999,
+    "confidence": -0.029,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "this is real money,",
+    "startMs": 32459,
+    "endMs": 33360,
+    "confidence": -0.021,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "and this here is gold,",
+    "startMs": 33819,
+    "endMs": 35099,
+    "confidence": -0.06,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "real money,",
+    "startMs": 35659,
+    "endMs": 36219,
+    "confidence": -0.0,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "fake money.",
+    "startMs": 36779,
+    "endMs": 37279,
+    "confidence": -0.0,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "So the yen, the rupee, the dollar,",
+    "startMs": 37860,
+    "endMs": 40360,
+    "confidence": -0.006,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "the peso,",
+    "startMs": 40860,
+    "endMs": 41579,
+    "confidence": -0.002,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "all fake.",
+    "startMs": 42000,
+    "endMs": 42639,
+    "confidence": -0.0,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "So when I was nine or 10 years old, I started finding that out.",
+    "startMs": 43200,
+    "endMs": 46279,
+    "confidence": -0.023,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "I said, \"How come they don't teach us money at school?\"",
+    "startMs": 46860,
+    "endMs": 49199,
+    "confidence": -0.0,
+    "lowConfidenceWords": []
+  },
+  {
+    "text": "Well, they don't want you to know it's fake.",
+    "startMs": 49680,
+    "endMs": 51739,
+    "confidence": -0.003,
+    "lowConfidenceWords": []
+  }
+]

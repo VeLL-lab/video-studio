@@ -23,8 +23,15 @@ tmpdir = tempfile.mkdtemp()
 segments = []
 for i, (start, end) in enumerate(KEEP_SEGMENTS):
     seg = os.path.join(tmpdir, f"seg{i}.mp4")
-    subprocess.run(["ffmpeg", "-y", "-i", INPUT, "-ss", str(start), "-to", str(end),
-        "-af", "afade=t=in:st=0:d=0.015,afade=t=out:st={:.3f}:d=0.015".format(end - start - 0.015),
+    duration = end - start
+    # -ss BEFORE -i (input seek) + -t (duration), NOT -ss/-to both after -i.
+    # Confirmed bug: -ss/-to both after -i, combined with an afade=out filter,
+    # silently zeroes all audio past the fade-out point (video keeps playing fine —
+    # only audio dies). Caught via qa-director's "caption completeness vs. video
+    # duration" check when Scribe's transcript ended at 6s of a 22s clip. This
+    # input-seek + -t form does not reproduce it.
+    subprocess.run(["ffmpeg", "-y", "-ss", str(start), "-i", INPUT, "-t", str(duration),
+        "-af", "afade=t=in:st=0:d=0.015,afade=t=out:st={:.3f}:d=0.015".format(duration - 0.015),
         seg], check=True)
     segments.append(seg)
 
